@@ -1,0 +1,17 @@
+{
+  "name": "cloudops-design-system",
+  "version": "0.2.1",
+  "description": "The Nuvoros CloudOps design system for Claude Code: tokens (Day shift), components, safe-change UX patterns, a UI developer and a design reviewer, and a guard against raw colours.",
+  "author": {
+    "name": "dadhaniamanav"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "react",
+    "accessibility",
+    "ux",
+    "cloudops"
+  ]
+}
