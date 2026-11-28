@@ -67,7 +67,7 @@ are not series colours; a budget line is `danger` dashed.
   (account ids, ARNs, regions, resource addresses, job ids, logs, plan output).
 - Page title `headline`; panel heading `panel` (display, 17px); dialog and empty-state titles
   `section`; card title `title`; list item title `body-strong`; default `body`; metadata and table
-  headers `small` (sentence case); eyebrows and scope keys `label` (the only uppercase, 0.08em
+  headers `small` (sentence case); pill and badge labels, chip text and footers `caption` (12px; weight 600 on pills); eyebrows and scope keys `label` (the only uppercase, 0.08em
   tracking); metric values `figure` (display, 32px) with `font-variant-numeric: tabular-nums`;
   machine text `code` / `code-small` in tables and chips.
 - `display` at most once per page (sign-in, overview greeting, empty states).
