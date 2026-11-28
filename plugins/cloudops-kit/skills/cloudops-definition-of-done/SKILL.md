@@ -1,0 +1,51 @@
+---
+name: cloudops-definition-of-done
+description: The checklist a CloudOps change must pass before it is done - the java-spring-kit / react-frontend-kit definition of done plus CloudOps checks (Temporal replay tests, Terraform fmt/validate/tflint/trivy/test, go vet/race/govulncheck, helm lint/kubeconform, ansible-lint), failure paths covered, security and IaC review, sandbox verification, docs (runbooks, onboarding template changelog, IAM permission changes) and a ticket comment with numbered manual test cases. Use before saying a CloudOps task is complete, committing, pushing or closing a ticket.
+---
+
+# Definition of done (CloudOps)
+
+Start from the base checklist for the code you touched: `java-spring-kit:definition-of-done`
+and/or `react-frontend-kit:definition-of-done`. Then every applicable item below. An item that
+can't be done (no sandbox account, no scanner) is reported, never skipped silently.
+
+## 1. CloudOps checks
+
+- [ ] Temporal: unit tests for new paths; replay tests pass for every changed `*WorkflowImpl`;
+      versioning added where running workflows replay the change.
+- [ ] Terraform: `fmt -check`, `validate`, `tflint`, `trivy config`/`checkov`, `terraform test`;
+      schema matches variables; plan of the example shows no unexpected replace/destroy.
+- [ ] Go agent: `gofmt`, `go vet`, `golangci-lint`, `go test -race ./...`, `govulncheck ./...`.
+- [ ] Kubernetes/Helm: `helm lint`, `kubeconform -strict` on rendered output, image scan clean.
+- [ ] Ansible: `ansible-lint`, Molecule idempotence.
+- [ ] Failure paths from `cloudops-testing` covered for what changed.
+
+## 2. Reviews
+
+- [ ] Code review (`java-code-reviewer` / `frontend-code-reviewer`): no open BLOCKER.
+- [ ] `iac-reviewer` for any HCL, IAM policy, Helm/Kubernetes or Ansible change.
+- [ ] `cloudops-security-auditor` when credentials, IAM, runner, agent, approvals, modules, tenant
+      scoping or logs changed: no open Critical/High.
+- [ ] `design-system-reviewer` for any screen.
+
+## 3. Verified for real
+
+- [ ] Acceptance criteria verified end to end in a **sandbox** account / non-production cluster,
+      with the evidence (job ids, screenshots, plan summary) in the ticket.
+
+## 4. Docs
+
+- [ ] Repo docs updated; WHY-comments at non-obvious decisions.
+- [ ] New or changed AWS permissions: onboarding template version bumped, changelog says which
+      permission and why.
+- [ ] New job type or failure mode: runbook entry (symptoms, how to decide the outcome, how to
+      recover).
+- [ ] New env vars/config: `.env.example`, chart values and their schema.
+
+## 5. Commit, push, ticket
+
+- [ ] Stage specific files only, never state, plan files or `.terraform/` (guards block these).
+- [ ] Ticket comment: what changed, decisions and why, tests and results with numbers, scans,
+      review results, commit and branch, anything not done, and **numbered manual test cases**
+      (page or endpoint, who is signed in, which sandbox account and region, exact steps,
+      expected result, including at least one failure path).
