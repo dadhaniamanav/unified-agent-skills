@@ -1,0 +1,23 @@
+{
+  "name": "unified-agent-skills",
+  "owner": {
+    "name": "dadhaniamanav"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for building Nuvoros CloudOps: engineering skills, agents and guardrails, and the CloudOps design system."
+  },
+  "plugins": [
+    {
+      "name": "cloudops-kit",
+      "source": "./plugins/cloudops-kit",
+      "description": "Skills, agents and enforced guardrails for Nuvoros CloudOps: Temporal workflows, Terraform/OpenTofu runners and modules, AWS cross-account access, discovery and cost, the Go customer agent, Kubernetes/EKS, Ansible, security and definition of done.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "cloudops-design-system",
+      "source": "./plugins/cloudops-design-system",
+      "description": "The Nuvoros CloudOps design system for Claude Code: tokens (Day shift), components, safe-change UX patterns, a UI developer and a design reviewer, and a guard against raw colours.",
+      "version": "0.2.1"
+    }
+  ]
+}

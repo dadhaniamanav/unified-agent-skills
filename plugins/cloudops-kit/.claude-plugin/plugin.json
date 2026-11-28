@@ -1,0 +1,8 @@
+{
+  "name": "cloudops-kit",
+  "version": "0.1.0",
+  "description": "Skills, agents and enforced guardrails for Nuvoros CloudOps: Temporal workflows, Terraform/OpenTofu runners and modules, AWS cross-account access, discovery and cost, the Go customer agent, Kubernetes/EKS, Ansible, security and definition of done.",
+  "author": { "name": "dadhaniamanav" },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills",
+  "keywords": ["cloudops", "temporal", "terraform", "opentofu", "aws", "finops", "go", "kubernetes", "eks", "ansible", "security"]
+}
