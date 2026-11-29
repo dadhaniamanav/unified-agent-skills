@@ -56,9 +56,13 @@ The source of truth is `tokens.json` next to this file. `tokens.css` is **genera
 
 ## Charts
 
-`chart-1` (verdigris) for the selected or first series, then `chart-2` (amber, deliberately not plum),
-`chart-3` (ok blue), `chart-4` (slate, also Unallocated). Gridlines `chart-grid`. Status colours
-are not series colours; a budget line is `danger` dashed.
+`chart-1` (deep teal) for the selected or first series, then `chart-2` (ok blue), `chart-3` (ochre,
+deliberately not plum), `chart-4` (slate, also Unallocated). They step **dark to light, about 10 L*
+apart**, so series that sit next to each other differ in lightness, not only hue (WCAG 1.4.1), and each
+is at least 3:1 on `surface` (1.4.11). At most four series: show the top three and fold the rest into
+"Other"; Unallocated is always `chart-4` with a hatch. Every chart has a table alternative. Gridlines
+`chart-grid`. Status colours are not series colours; a budget line is `danger` dashed. (Until
+NDP-243, chart-1 was verdigris and chart-3 ok blue: two series with the same lightness.)
 
 ## Type
 
