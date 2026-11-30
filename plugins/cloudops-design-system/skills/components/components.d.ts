@@ -25,7 +25,8 @@ export declare function ProvenanceChip(props: ProvenanceChipProps): React.ReactE
 export interface FreshnessStampProps { observedAt: string; source?: string; stale?: boolean }
 export declare function FreshnessStamp(props: FreshnessStampProps): React.ReactElement;
 
-export interface ScopeBarProps { org: string; environment: string; envType: 'prod' | 'nonprod'; account: string; region: string; onSwitch?: () => void }
+/** envType 'mixed': the scope spans environments and includes production ("Includes production" tag). switchExpanded: the picker the Switch button opens is open. */
+export interface ScopeBarProps { org: string; environment: string; envType: 'prod' | 'nonprod' | 'mixed'; account: string; region: string; onSwitch?: () => void; switchExpanded?: boolean }
 export declare function ScopeBar(props: ScopeBarProps): React.ReactElement;
 
 export interface PlanSummaryProps { create?: number; update?: number; replace?: number; destroy?: number }

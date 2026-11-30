@@ -17,7 +17,7 @@
       "name": "cloudops-design-system",
       "source": "./plugins/cloudops-design-system",
       "description": "The Nuvoros CloudOps design system for Claude Code: tokens (Day shift), components, safe-change UX patterns, a UI developer and a design reviewer, and a guard against raw colours.",
-      "version": "0.2.1"
+      "version": "0.2.2"
     }
   ]
 }
