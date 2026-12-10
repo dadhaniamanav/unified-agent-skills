@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-core",
+  "version": "0.3.0",
+  "description": "Nuvoros product engineering foundation: risk-based SDLC, feature handoff, fit-gap, quality gates, Jira coordination and evidence checks.",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

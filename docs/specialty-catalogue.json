@@ -1,0 +1,1126 @@
+{
+  "release": "0.3.0",
+  "core_policy_version": "0.1.0",
+  "specialties": [
+    {
+      "key": "product",
+      "title": "Product Management",
+      "creator": "product-manager",
+      "reviewer": "product-reviewer",
+      "gates": "G0",
+      "description": "Product strategy, value, market validation and prioritization",
+      "skills": [
+        {
+          "name": "product-discovery",
+          "title": "Discover and validate product opportunities",
+          "inputs": "interview notes, support data, customer segment",
+          "procedure": "Identify the underserved job, current workaround and cost of inaction; segment users and buyers; rank evidence confidence and propose a falsifiable pilot.",
+          "output": "Problem brief with hypotheses, source links, personas, value measure and validation plan",
+          "gate": "No feature commitment until owner confirms problem and evidence."
+        },
+        {
+          "name": "market-analysis",
+          "title": "Assess market and competitors",
+          "inputs": "target market, dated public sources",
+          "procedure": "Compare alternatives including doing nothing and existing tools; use comparable buyer and pricing scope; separate publicly verified capabilities from unknowns.",
+          "output": "Dated competitive matrix, positioning gaps and sources",
+          "gate": "Do not infer competitor capabilities from marketing labels; check current public evidence."
+        },
+        {
+          "name": "product-vision",
+          "title": "Define product direction and boundaries",
+          "inputs": "approved goals, current roadmap",
+          "procedure": "Map customer jobs to Nuvoros suites and shared platform; distinguish near-term scope from future vision; define non-goals and defensible value.",
+          "output": "Vision, product boundaries, outcomes and decision log",
+          "gate": "No rebranding or roadmap change without owner decision."
+        },
+        {
+          "name": "feature-prioritization",
+          "title": "Prioritize features and dependencies",
+          "inputs": "candidate feature list, evidence, effort estimates",
+          "procedure": "Assess reach, impact, confidence and effort on explicit scales; flag security and regulatory obligations separately; compare dependency and opportunity cost.",
+          "output": "Ranked backlog with scoring assumptions and sensitivity",
+          "gate": "Unknown effort stays unknown; scores are recommendations, not automatic approvals."
+        },
+        {
+          "name": "roadmap-planning",
+          "title": "Sequence product increments",
+          "inputs": "approved backlog, dependencies, capacity",
+          "procedure": "Group vertical slices around outcomes; prioritize enabling shared services only when needed; identify pilot, exit conditions and dependencies.",
+          "output": "Now/next/later roadmap with owners and assumptions",
+          "gate": "No invented dates or staffing commitments; preserve existing release decisions."
+        },
+        {
+          "name": "product-metrics",
+          "title": "Define and assess product outcomes",
+          "inputs": "business goals, telemetry definitions",
+          "procedure": "Specify numerator, denominator, baseline, cohort and observation window; account for adoption, churn and guardrail metrics; distinguish measured from estimated savings.",
+          "output": "Metric dictionary and instrumentation requests",
+          "gate": "Validate data quality and owner before reporting success."
+        },
+        {
+          "name": "release-planning",
+          "title": "Plan scope and release acceptance",
+          "inputs": "prioritized backlog, QA readiness",
+          "procedure": "Link scope and exclusions to approved IDs; identify dependencies, rollout groups, user communication and acceptance owners.",
+          "output": "Release scope and business go/no-go criteria",
+          "gate": "Scope freeze is not production authorization."
+        },
+        {
+          "name": "customer-pilot",
+          "title": "Plan customer validation",
+          "inputs": "hypotheses, target customers, approved demo environment",
+          "procedure": "Define representative tasks and consented data; record baseline effort and feedback; decide continue, iterate or stop using criteria.",
+          "output": "Pilot charter, interview script, findings template",
+          "gate": "No production customer data or contacts without authorization."
+        }
+      ],
+      "standard": "Discover a problem before proposing a feature; separate observed customer evidence from hypotheses. Preserve the existing AWS-first roadmap and route cross-suite scope changes through the product owner. Use measurable outcomes, not feature counts. Never present invented market evidence, customer commitments or ROI as facts.",
+      "plugin": "nuvoros-product"
+    },
+    {
+      "key": "ba",
+      "title": "Business Analysis",
+      "creator": "business-analyst",
+      "reviewer": "ba-reviewer",
+      "gates": "G1/G2/G3/G8",
+      "description": "Discovery, requirements, process mapping and traceability",
+      "skills": [
+        {
+          "name": "ba-intake",
+          "title": "Clarify a feature or request",
+          "inputs": "ticket, discovery notes, approved baseline",
+          "procedure": "Identify problem, actors, current and future states; elicit only blocking questions; classify assumptions and constraints; map scope and exclusions.",
+          "output": "Discovery brief and draft G1 handoff",
+          "gate": "No unverified stakeholder statement becomes an approved requirement."
+        },
+        {
+          "name": "brd-generation",
+          "title": "Prepare business requirements",
+          "inputs": "approved discovery, business objectives",
+          "procedure": "Write problem, outcomes, scope, stakeholders and success measures; map objectives to capabilities; record exclusions and dependencies.",
+          "output": "BRD with stable requirement links and review questions",
+          "gate": "Validate business outcomes, scope and measurable criteria with owner."
+        },
+        {
+          "name": "frs-generation",
+          "title": "Prepare functional and system requirements",
+          "inputs": "approved BRD, related stories, architecture constraints",
+          "procedure": "Categorize FR/NFR, data, integrations, security and reporting; derive rules and negative cases; connect each requirement to source and acceptance IDs.",
+          "output": "FRS/SRS delta with trace matrix",
+          "gate": "No vague terms or silently changed baseline; measurable NFRs or named open decisions."
+        },
+        {
+          "name": "user-story-generation",
+          "title": "Prepare epics and stories",
+          "inputs": "approved feature scope, existing backlog",
+          "procedure": "Slice by independently demonstrable outcome; search existing stories; include persona, benefit, dependencies and acceptance criteria; split implementation tasks separately.",
+          "output": "Draft Jira-ready stories with parent IDs and dependencies",
+          "gate": "Do not create duplicate tickets or invent Jira keys; publish only on explicit authorization."
+        },
+        {
+          "name": "acceptance-criteria",
+          "title": "Write testable acceptance criteria",
+          "inputs": "requirement IDs, roles, process",
+          "procedure": "Express Given/When/Then; cover normal, invalid, denied, duplicate, timeout, stale and partial outcomes; state exact observable result and actor.",
+          "output": "Acceptance criteria table and QA handoff",
+          "gate": "Avoid implementation prescriptions unless mandated; unknown rules go to decision log."
+        },
+        {
+          "name": "business-rules",
+          "title": "Model business rules and decisions",
+          "inputs": "approved requirements, examples",
+          "procedure": "Create decision tables with conditions, outcomes, precedence and defaults; cover null, overlap and boundary cases; map rule to authority.",
+          "output": "Rule catalogue, decision table, exception handling",
+          "gate": "Unresolved contradictions block affected criteria."
+        },
+        {
+          "name": "process-mapping",
+          "title": "Model AS-IS and TO-BE workflows",
+          "inputs": "actors, rules, integrations",
+          "procedure": "Model swimlanes, states, transitions, approvals, failure and recovery; label each step with source ID; inspect loops and dead ends.",
+          "output": "BPMN-ready flow or Mermaid plus rule mapping",
+          "gate": "No undefined transition; system versus human responsibility explicit."
+        },
+        {
+          "name": "requirements-review",
+          "title": "Independently review requirements",
+          "inputs": "draft BRD/FRS, sources, acceptance criteria",
+          "procedure": "Check completeness, conflict, ambiguity, feasibility, trace coverage and negative cases; assign findings by severity and affected ID.",
+          "output": "Read-only review report and G2 recommendation",
+          "gate": "Separate independent review from human approval; block unsupported assumptions."
+        },
+        {
+          "name": "requirements-traceability",
+          "title": "Map and assess change impact",
+          "inputs": "baseline revisions, artifact IDs",
+          "procedure": "Trace objectives to stories, criteria, design, API, data, code, tests and release; compare changed revision and identify stale downstream evidence.",
+          "output": "Trace matrix and affected owners",
+          "gate": "Never rewrite historical approvals or delete existing IDs."
+        },
+        {
+          "name": "uat-planning",
+          "title": "Plan business acceptance",
+          "inputs": "approved criteria, personas, QA evidence",
+          "procedure": "Choose representative end-to-end tasks and synthetic data; define acceptance owner and expected business outcome; record defects and deviations separately.",
+          "output": "UAT script and acceptance record draft",
+          "gate": "QA pass does not equal business sign-off."
+        }
+      ],
+      "standard": "The approved Jira and Confluence baseline is authoritative. Separate confirmed decisions, proposals and questions. Preserve NDP/US IDs. Express rules as independently testable conditions and model permissions, data freshness, lifecycle and exceptions. QA participates before code. Use one canonical requirement rather than duplicated documents.",
+      "plugin": "nuvoros-ba"
+    },
+    {
+      "key": "design",
+      "title": "UX and UI Design",
+      "creator": "ux-designer",
+      "reviewer": "design-reviewer",
+      "gates": "G4",
+      "description": "User experience, UATOP design system and independent design QA",
+      "skills": [
+        {
+          "name": "ux-discovery",
+          "title": "Understand users and journeys",
+          "inputs": "requirements, roles, process maps",
+          "procedure": "Map task, goal, friction and role context; identify handoffs and decision points; propose simplified journeys without removing required approvals.",
+          "output": "Journey map, questions and UX risks",
+          "gate": "Check business scope changes with BA."
+        },
+        {
+          "name": "information-architecture",
+          "title": "Organize navigation and workspaces",
+          "inputs": "product module map, user roles",
+          "procedure": "Reuse application shell; map top-level destinations and object detail views; define tenant/customer context and breadcrumbs; hide irrelevant destinations without relying on UI for security.",
+          "output": "Navigation map and role-specific routes",
+          "gate": "No cross-tenant context ambiguity; accessible back and deep-link behavior."
+        },
+        {
+          "name": "wireframe-design",
+          "title": "Draft screen flows and wireframes",
+          "inputs": "approved flow, design-system components",
+          "procedure": "Identify screens, entry/exit and actions; model form and table states; show alternative flows; label requirement IDs on screen inventory.",
+          "output": "Wireframes and interaction flow",
+          "gate": "Cover all business decisions, no undefined end state."
+        },
+        {
+          "name": "screen-specification",
+          "title": "Specify an implementable React screen",
+          "inputs": "wireframe, acceptance IDs, API draft",
+          "procedure": "List layout, controls, labels, fields, data binding, validation, permissions and loading/empty/error/stale/partial/denied states; specify responsive and keyboard behavior.",
+          "output": "Screen contract and API dependency map",
+          "gate": "Every action mapped to a criterion; missing API behavior is a blocker."
+        },
+        {
+          "name": "design-system",
+          "title": "Apply the UATOP design system to a design",
+          "inputs": "screen inventory, uatop-design-system version, existing screens",
+          "procedure": "Load uatop-design-system:design-tokens, uatop-design-system:components and uatop-design-system:ux-patterns when installed; otherwise stop and ask for them, do not reconstruct values from memory; Map every element to a shared component (ItemList for lists, DataTable only for cross-row comparison, StatusPill, FreshnessStamp, ScopeBar, PlanSummary, ApprovalPanel, Callout, Field ...) and every colour to the token for what it means (verdigris = action, plum = human decision, ok blue, warn, danger, unknown with dashed edge, customer-n for identity only); Specify scope, freshness and unknown/stale handling on every data element; Day shift (light) only; List any element no shared component covers as a proposed component addition for design-system review, not a one-off.",
+          "output": "Token and component usage specification",
+          "gate": "No raw colours, invented tokens or one-off components; Material UI is not the system (product owner decision, 2026-11-29)."
+        },
+        {
+          "name": "form-design",
+          "title": "Design accessible enterprise forms",
+          "inputs": "field rules, API schema",
+          "procedure": "Set labels, helper text, default and required values; specify server errors, async validation, duplicate submit, cancel and dirty state; design approval preview for mutations.",
+          "output": "Form field matrix and state diagram",
+          "gate": "No secret fields echoed or retained; server validates all inputs."
+        },
+        {
+          "name": "dashboard-design",
+          "title": "Design data-rich operational dashboards",
+          "inputs": "metric definitions, data sources",
+          "procedure": "Map audience and decisions to metrics; show units, time windows, freshness and unknown states; specify sorting, filtering, pagination, drilldown and export permissions.",
+          "output": "Dashboard contract and widget specs",
+          "gate": "Do not convert missing data to zero; chart scales and source clear."
+        },
+        {
+          "name": "accessibility-design",
+          "title": "Review accessible design",
+          "inputs": "screen spec, supported browsers",
+          "procedure": "Specify focus order, headings, names, contrast, target size, error announcements and reduced motion; test with keyboard and assistive tech where available.",
+          "output": "Accessibility checklist and findings",
+          "gate": "WCAG target is project decision; automated checks do not prove compliance."
+        },
+        {
+          "name": "design-qa",
+          "title": "Independently validate UX specifications",
+          "inputs": "approved criteria, designs, theme",
+          "procedure": "Trace all interactions and states; inspect responsive layout, focus, consistency and API mapping; distinguish actual design inspection from assumption.",
+          "output": "Design review findings and G4 evidence draft",
+          "gate": "No G4 approval by agent; missing design artifacts marked unknown."
+        }
+      ],
+      "standard": "Consume approved stories and process states; design with the UATOP design system tokens, components and accessible behavior. UI permissions are presentation only. Use semantic labels, keyboard focus, visible errors, and responsive layouts. Show source freshness and partial/unknown state explicitly. Never silently turn UX suggestions into business scope.",
+      "plugin": "nuvoros-design"
+    },
+    {
+      "key": "architecture",
+      "title": "Solution Architecture",
+      "creator": "solution-architect",
+      "reviewer": "architecture-reviewer",
+      "gates": "G5",
+      "description": "Fit-gap, architecture, API contracts and integrations",
+      "skills": [
+        {
+          "name": "solution-fit-gap",
+          "title": "Assess existing capabilities against requirements",
+          "inputs": "criteria, code/config inventory, ADRs",
+          "procedure": "Trace each criterion from UI to API, domain, storage and policy; classify fit/config/extend/new/unknown with evidence; compare reuse vs change; identify gaps and owner.",
+          "output": "Per-criterion fit-gap matrix and alternatives",
+          "gate": "Unknown behavior requires test or inspection, not an implementation claim."
+        },
+        {
+          "name": "architecture-design",
+          "title": "Prepare HLD and LLD",
+          "inputs": "approved scope, fit-gap, current modules",
+          "procedure": "Model C4 context/components and data flow; identify ownership, boundaries, dependencies, failure handling and observability; document capacity assumptions and alternatives.",
+          "output": "HLD/LLD with diagrams, ADRs and test strategy",
+          "gate": "No new service/library without approved decision; identify backwards compatibility."
+        },
+        {
+          "name": "api-design",
+          "title": "Define contract-first APIs",
+          "inputs": "requirements, data model, security rules",
+          "procedure": "Specify method/path, scope, payload, errors, pagination, freshness, idempotency and concurrency; use current OpenAPI version; document example requests and responses.",
+          "output": "OpenAPI draft and contract-test cases",
+          "gate": "Tenant identity from trusted context; no secrets in examples; verify breaking changes."
+        },
+        {
+          "name": "integration-design",
+          "title": "Design external connectors",
+          "inputs": "provider docs, capability matrix, approved permissions",
+          "procedure": "Separate read and mutation credentials; design temporary credentials, retry/backoff, rate limits, timeouts, pagination and reconciliation; normalize errors and record provenance.",
+          "output": "Connector contract, capability matrix, sequence diagram",
+          "gate": "Unknown mutation outcome reconciled before retry; mock and sandbox coverage needed."
+        },
+        {
+          "name": "multi-tenant-architecture",
+          "title": "Design tenant boundaries",
+          "inputs": "tenant hierarchy, MSP delegation, storage layout",
+          "procedure": "Map authorization at API, domain, DB, cache, object, event, search and AI layers; define scoped background context and explicit cross-tenant delegation.",
+          "output": "Tenant boundary matrix and negative tests",
+          "gate": "Deny by default and validate indirect identifiers; no UI-only isolation."
+        },
+        {
+          "name": "event-driven-design",
+          "title": "Design asynchronous workflows",
+          "inputs": "domain events, consumers, execution model",
+          "procedure": "Define versioned event schema, idempotency keys, outbox or durable alternative, ordering assumptions and retry/dead-letter behavior; document actor and tenant context.",
+          "output": "Event contract and recovery sequence",
+          "gate": "No exactly-once assumption; avoid unsafe replay of external mutations."
+        },
+        {
+          "name": "architecture-decisions",
+          "title": "Prepare and assess ADRs",
+          "inputs": "decision problem, constraints, alternatives",
+          "procedure": "Identify decision drivers and tradeoffs; compare existing pattern and at least one alternative; define consequences, migration and reversal; mark proposed/accepted/superseded.",
+          "output": "ADR and approval owner",
+          "gate": "Do not mark accepted without verified human record."
+        },
+        {
+          "name": "non-functional-design",
+          "title": "Plan measurable NFRs",
+          "inputs": "business targets, capacity assumptions",
+          "procedure": "Specify availability, latency percentiles, throughput, RPO/RTO, retention and accessibility targets; define measurement environment and failure budgets.",
+          "output": "NFR matrix and verification approach",
+          "gate": "No unapproved numeric SLA; assumptions and measurement scope explicit."
+        },
+        {
+          "name": "architecture-review",
+          "title": "Independently review technical design",
+          "inputs": "HLD/LLD, API, schema, threat model, criteria",
+          "procedure": "Check boundaries, reuse, auth, transaction and failure paths, compatibility, data lifecycle and verification; challenge unsupported claims.",
+          "output": "G5 review report and blockers",
+          "gate": "Missing threat model or high-risk decision stays blocked."
+        }
+      ],
+      "standard": "Start with the current architecture and approved ADRs. Prefer modular boundaries and reuse identity, connector, policy, workflow, execution, audit and evidence services. AWS first; other providers remain phased. Separate read from write capabilities; immutable approval binds target and revision. Do not assume topology graph edges are true without provenance.",
+      "plugin": "nuvoros-architecture"
+    },
+    {
+      "key": "backend",
+      "title": "Java Spring Boot",
+      "creator": "java-backend-developer",
+      "reviewer": "backend-code-reviewer",
+      "gates": "G6",
+      "description": "Java, Spring Boot, API, security and domain services",
+      "skills": [
+        {
+          "name": "implement",
+          "title": "Implement an approved backend vertical slice",
+          "inputs": "ready story, OpenAPI, schema, repo",
+          "procedure": "Inspect existing domain and tests; plan changed files and reuse; implement DTO, service, authorized persistence and tests; run project-native checks and report exact outputs.",
+          "output": "Patch, changed-file list, test evidence and PR handoff",
+          "gate": "No code without ready scope; cross-tenant deny and rollback tests where applicable."
+        },
+        {
+          "name": "spring-boot-architecture",
+          "title": "Apply approved Java/Spring architecture",
+          "inputs": "repository layout, ADRs, technical design",
+          "procedure": "Inspect module boundaries and dependency direction; locate controller/service/repository equivalents; choose constructor injection and explicit configuration; map reusable code.",
+          "output": "Module plan and refactor proposal",
+          "gate": "Avoid cyclic dependencies and unnecessary abstraction; respect build version."
+        },
+        {
+          "name": "spring-rest-api",
+          "title": "Implement a REST API from contract",
+          "inputs": "approved OpenAPI, roles, DTO rules",
+          "procedure": "Use validated request/response DTOs; authorize resource and action before mutation; map stable errors, status and pagination; add contract tests.",
+          "output": "Controller/service change and API tests",
+          "gate": "Do not expose entity internals or provider exception text; test invalid and unauthorized IDs."
+        },
+        {
+          "name": "spring-security",
+          "title": "Implement server-side authorization",
+          "inputs": "identity claims, role policy, tenant scope",
+          "procedure": "Inspect authentication chain and existing policy service; derive tenant from trusted context; check resource ownership and action; propagate authorized scope into jobs.",
+          "output": "Security configuration/service tests and threat notes",
+          "gate": "Deny absent scope; test cross-tenant IDs, indirect access and privilege escalation."
+        },
+        {
+          "name": "spring-data-jpa",
+          "title": "Implement scoped persistence",
+          "inputs": "existing ORM choice, schema, use cases",
+          "procedure": "If JPA approved, map entities and explicit tenant predicates; avoid lazy entity serialization and N+1; choose projections and pagination; use unique constraints for concurrency.",
+          "output": "Repository/service implementation and real DB tests",
+          "gate": "Test actual PostgreSQL, not only in-memory substitutes; do not invent schema changes."
+        },
+        {
+          "name": "spring-transactions",
+          "title": "Design safe service transactions",
+          "inputs": "use case, side effects, concurrency",
+          "procedure": "Identify consistency boundary; use transactional service entrypoint and concurrency strategy; avoid external calls inside long transactions; implement outbox or reconciliation when needed.",
+          "output": "Transaction sequence and tests for retry/conflict/rollback",
+          "gate": "Do not blindly retry non-idempotent actions; handle commit uncertainty."
+        },
+        {
+          "name": "spring-validation-errors",
+          "title": "Implement validation and error handling",
+          "inputs": "API rules, error catalogue",
+          "procedure": "Validate syntax and cross-field rules; distinguish conflict, denied, invalid and dependency failure; map sanitized errors with correlation ID; preserve audit context.",
+          "output": "Validation code, error mapping, negative tests",
+          "gate": "No raw secrets or stack traces in response; stable machine-readable codes."
+        },
+        {
+          "name": "spring-integrations",
+          "title": "Implement external API connectors",
+          "inputs": "approved connector contract, sandbox fixtures",
+          "procedure": "Use scoped temporary credentials and capability checks; configure timeouts/backoff; handle pagination, partial response and rate limits; record outcome and reconciliation state.",
+          "output": "Adapter and contract/sandbox tests",
+          "gate": "Separate read/write paths; never execute live mutations for examples."
+        },
+        {
+          "name": "spring-audit",
+          "title": "Implement auditable domain actions",
+          "inputs": "event contract, data classification",
+          "procedure": "Emit actor, tenant, target, action, revision, outcome and correlation ID; retain before/after only if allowed; ensure failure and denied events are captured as policy requires.",
+          "output": "Audit integration and verification",
+          "gate": "Never log credentials, full payloads or secrets; audit failure behavior explicitly approved."
+        },
+        {
+          "name": "spring-testing",
+          "title": "Build backend tests and integration checks",
+          "inputs": "criteria, repo build, schema",
+          "procedure": "Use existing unit framework and mocks for boundaries; use real PostgreSQL integration and contract tests where needed; assert positive/negative/rollback outcomes.",
+          "output": "Tests and exact executed commands/results",
+          "gate": "Never claim execution if runtime missing; no production endpoints."
+        },
+        {
+          "name": "spring-performance",
+          "title": "Investigate Java service performance",
+          "inputs": "approved metrics, traces, query plans",
+          "procedure": "Reproduce with representative sanitized workload; separate DB, network, CPU and allocation; inspect N+1, pool and timeout behavior; measure before and after.",
+          "output": "Profile evidence, targeted fix and regression",
+          "gate": "Do not optimize from guesses or leak logs."
+        },
+        {
+          "name": "backend-code-review",
+          "title": "Independently review backend changes",
+          "inputs": "diff, baseline, tests",
+          "procedure": "Inspect changed and calling code for correctness, tenancy, auth, transactions, error behavior, dependency risk and test coverage; bind report to actual commit.",
+          "output": "Severity-ranked findings and G6 recommendation",
+          "gate": "Read-only review; no fabricated scan or merge approval."
+        }
+      ],
+      "standard": "Inspect existing Java version, build tool, Spring dependencies and patterns. Prefer domain-oriented modules; keep controller thin, use DTOs rather than persistence entities, enforce authorization in trusted server code, scope repositories and jobs, sanitize errors, and keep external I/O out of long DB transactions. Never silently introduce JPA, Redis or dependencies not approved in the repo.",
+      "plugin": "nuvoros-backend"
+    },
+    {
+      "key": "frontend",
+      "title": "React and the UATOP design system",
+      "creator": "react-developer",
+      "reviewer": "frontend-code-reviewer",
+      "gates": "G6",
+      "description": "React, design-system components, state, API integration and frontend quality",
+      "skills": [
+        {
+          "name": "implement",
+          "title": "Implement an approved React feature",
+          "inputs": "screen specs, OpenAPI, ready ticket",
+          "procedure": "Inspect existing route, components and hooks; reuse approved UI; implement state transitions and API interactions; add tests and run native scripts.",
+          "output": "Patch, screen mapping and test results",
+          "gate": "No fabricated backend responses; if contract missing, block or use explicit test fixture."
+        },
+        {
+          "name": "react-architecture",
+          "title": "Plan React module and component structure",
+          "inputs": "repo structure, ADRs, screen flow",
+          "procedure": "Map feature ownership, routes, shared components and hooks; separate server state from UI state; preserve existing import boundaries.",
+          "output": "Component and dependency plan",
+          "gate": "Avoid global state for transient fields; no unapproved libraries."
+        },
+        {
+          "name": "react-components",
+          "title": "Implement reusable typed UI components",
+          "inputs": "component contract, theme",
+          "procedure": "Define props and composition; reuse design-system components and accessible labels; handle disabled/error/loading behavior; include component tests.",
+          "output": "Reusable component and tests",
+          "gate": "No hidden business rules in presentation; avoid duplicated style tokens."
+        },
+        {
+          "name": "ui-theming",
+          "title": "Apply UATOP design tokens",
+          "inputs": "design spec, tokens.css/tokens.json version in the app",
+          "procedure": "Check that the app's tokens.css matches the installed uatop-design-system:design-tokens (it is generated from tokens.json; never hand-edit it); Style only with token custom properties (var(--...)) and the type styles; raw hex colours are blocked by the design-system guard outside token/theme files; Use colour roles for their meaning only, Day shift only (no dark theme), calm by default: status colour marks the one item it belongs to.",
+          "output": "Token-based styling changes and screenshots if possible",
+          "gate": "No invented colours, hand-edited generated tokens, dark theme or a Material UI theme."
+        },
+        {
+          "name": "forms",
+          "title": "Implement forms",
+          "inputs": "field matrix, API error envelope {code,message,reference,fieldErrors}",
+          "procedure": "Use the app's react-hook-form + zod setup and the design system's Field component (label, help, error programmatically associated); Map server fieldErrors onto fields and show the reference for other errors; server validation stays authoritative; Lock submit while pending, warn on dirty exit, and name buttons by outcome (ux-patterns copy rules).",
+          "output": "Form and tests for error, success, duplicate submit",
+          "gate": "Do not store secrets in browser logs/cache; server validation authoritative."
+        },
+        {
+          "name": "lists-and-tables",
+          "title": "Implement lists, tables and dashboards",
+          "inputs": "API pagination, screen states",
+          "procedure": "Default to ItemList (clean, not tabular); use DataTable only when people compare values across rows; Map server-side filter/sort/page; stable row keys; FreshnessStamp on data; loading/empty/partial/stale/unknown/denied states; Metric tiles never show missing data as 0; charts use chart-1..4 and have a table alternative; Keep accessible headings and explicit row actions.",
+          "output": "List/table/dashboard and interaction tests",
+          "gate": "Do not treat partial results as complete; reset cache and selections on tenant or customer switch."
+        },
+        {
+          "name": "react-api-integration",
+          "title": "Integrate typed API client and server state",
+          "inputs": "OpenAPI, existing client",
+          "procedure": "Use generated or existing typed client; propagate cancellation and error handling; scope cache keys by tenant and request parameters; invalidate after confirmed success.",
+          "output": "Client/hook implementation and mocked contract tests",
+          "gate": "No client-generated tenant authority; no automatic mutation retry without contract."
+        },
+        {
+          "name": "react-authentication",
+          "title": "Implement role-aware session UX",
+          "inputs": "server auth contract, routes",
+          "procedure": "Reuse session provider; handle expired sessions and denied routes; clear sensitive cached state on logout/context switch; avoid exposing tokens.",
+          "output": "Session/route behavior and tests",
+          "gate": "UI only reflects server authorization; no custom token storage without approved design."
+        },
+        {
+          "name": "react-accessibility",
+          "title": "Validate React accessibility",
+          "inputs": "component code and rendered UI",
+          "procedure": "Check semantic elements, labels, tab/focus order, dialogs, error announcements, contrast and keyboard interaction; run existing axe if available.",
+          "output": "Accessibility findings and actual test evidence",
+          "gate": "Manual keyboard validation needed; automated pass not certification."
+        },
+        {
+          "name": "react-testing",
+          "title": "Create frontend and E2E checks",
+          "inputs": "screen and acceptance IDs, test setup",
+          "procedure": "Use repo's component test framework; test user-visible behavior and state transitions; mock contract boundaries; add Playwright journey if approved.",
+          "output": "Tests, screenshots or logs and trace mapping",
+          "gate": "No brittle arbitrary sleeps or implementation-only assertions; record skipped tests."
+        },
+        {
+          "name": "react-performance",
+          "title": "Investigate frontend latency",
+          "inputs": "profile, network trace, workload",
+          "procedure": "Measure render and request behavior; identify unnecessary renders, bundle and query costs; use memoization only when measured; consider pagination/virtualization.",
+          "output": "Before/after metrics and regression tests",
+          "gate": "Do not hide stale/error state to improve apparent responsiveness."
+        },
+        {
+          "name": "frontend-code-review",
+          "title": "Independently review frontend implementation",
+          "inputs": "commit diff, design/API contract, tests",
+          "procedure": "Inspect state handling, reuse, accessibility, error behavior, tenant cache isolation and API compatibility; compare screen evidence against requirements.",
+          "output": "Read-only findings and G6 recommendation",
+          "gate": "No screenshot-only approval or fake test result."
+        }
+      ],
+      "standard": "Respect existing React, TypeScript, Vite and package manager versions. Reuse design tokens, shared components, application shell and query/form libraries already approved. Treat API as source of truth; keep tenant-aware cache keys, reset context on switch, distinguish loading/empty/stale/error/denied, and ensure keyboard accessibility. Do not use frontend permission checks as authorization.",
+      "plugin": "nuvoros-frontend"
+    },
+    {
+      "key": "database",
+      "title": "PostgreSQL Engineering",
+      "creator": "database-engineer",
+      "reviewer": "database-reviewer",
+      "gates": "G5/G6/G9",
+      "description": "PostgreSQL data model, migrations, tenant isolation and query performance",
+      "skills": [
+        {
+          "name": "postgres-schema-design",
+          "title": "Design a PostgreSQL schema",
+          "inputs": "domain entities, access patterns, retention",
+          "procedure": "Map keys, types, nullability, constraints, tenant-scoped uniqueness and FK relationships; document lifecycle and deletion; preserve existing naming.",
+          "output": "ERD, DDL proposal and integrity tests",
+          "gate": "Cross-tenant relationship impossible or explicitly checked; no speculative shared table."
+        },
+        {
+          "name": "postgres-migrations",
+          "title": "Plan and implement safe migrations",
+          "inputs": "approved schema delta, existing migration tool, data size",
+          "procedure": "Choose expand/backfill/contract; assess locks and long-running transactions; test upgrade from prior version and rollback/forward recovery; use bounded batches.",
+          "output": "Versioned migration, migration plan and test results",
+          "gate": "No destructive drop without explicit approved recovery and release sequencing."
+        },
+        {
+          "name": "postgres-query-design",
+          "title": "Write tenant-safe SQL and queries",
+          "inputs": "access pattern, schema, expected volume",
+          "procedure": "Use parameterized SQL; include trusted tenant scope; design deterministic sort and pagination; handle nulls and time zones; examine actual query plan.",
+          "output": "Query implementation and representative integration test",
+          "gate": "No string-interpolated SQL; verify results with two tenants."
+        },
+        {
+          "name": "postgres-indexes",
+          "title": "Design and review indexes",
+          "inputs": "query plans, existing indexes, workload",
+          "procedure": "Match predicates, joins and order; evaluate composite prefix and selectivity; assess write overhead and concurrent index build constraints.",
+          "output": "Index proposal with EXPLAIN evidence and migration notes",
+          "gate": "Do not add indexes without measured query need; validate uniqueness semantics."
+        },
+        {
+          "name": "postgres-transactions",
+          "title": "Design database concurrency and idempotency",
+          "inputs": "invariant, transaction flow, retry rules",
+          "procedure": "Select constraint/locking/optimistic version pattern; reproduce race with parallel sessions; handle conflict and serialization retries within safe scope.",
+          "output": "Concurrency test and transaction design",
+          "gate": "No unbounded retry; never retry external mutation based solely on DB failure."
+        },
+        {
+          "name": "postgres-multitenancy",
+          "title": "Review tenant isolation and RLS",
+          "inputs": "role/grant matrix, tables, pool behavior",
+          "procedure": "Test tenant-scoped queries and constraints; if RLS approved, validate policies, FORCE/role behavior and transaction-local context; include pool reuse and admin paths.",
+          "output": "Tenant matrix and actual-role tests",
+          "gate": "No assumption that RLS protects superuser, owner or arbitrary service role."
+        },
+        {
+          "name": "postgres-jsonb",
+          "title": "Assess relational versus JSONB storage",
+          "inputs": "data shape, query needs, lifecycle",
+          "procedure": "Separate stable relational identifiers and invariants from evolving metadata; validate schema and size; evaluate JSONB index only for measured queries.",
+          "output": "Data design and validation strategy",
+          "gate": "No unbounded sensitive payload blobs; ensure retention and queryability."
+        },
+        {
+          "name": "postgres-performance",
+          "title": "Investigate PostgreSQL performance",
+          "inputs": "sanitized EXPLAIN, metrics, workload",
+          "procedure": "Inspect query plan, row estimates, waits, indexes and statistics; use non-production representative data; measure before/after and write overhead.",
+          "output": "Performance report and controlled fix",
+          "gate": "EXPLAIN ANALYZE executes statements; never run mutation analysis against production."
+        },
+        {
+          "name": "postgres-backup",
+          "title": "Plan and validate recovery",
+          "inputs": "retention, RPO/RTO, backup architecture",
+          "procedure": "Map database and object dependencies; verify backup encryption/access; test restoration to disposable environment and verify data integrity.",
+          "output": "Recovery runbook and restore evidence",
+          "gate": "Backup success alone is not recovery proof; no live restore."
+        },
+        {
+          "name": "database-review",
+          "title": "Independently review data changes",
+          "inputs": "schema diff, migration, tests",
+          "procedure": "Check tenant boundaries, constraints, locks, backward compatibility, backfill, recovery and query performance; assess exact migration revision.",
+          "output": "Database findings and G5/G6/G9 evidence draft",
+          "gate": "Block unsafe irreversible changes or missing actual upgrade test."
+        }
+      ],
+      "standard": "Use the existing PostgreSQL major version and approved migration tool. Enforce invariants with constraints and tenant-aware relationships. Treat RLS as defense in depth only if approved and tested with actual application role; owners and privileged roles may bypass it. Never run destructive migrations or production SQL from this plugin. Prefer expand/migrate/contract; review lock, duration, recovery and backup implications.",
+      "plugin": "nuvoros-database"
+    },
+    {
+      "key": "qa",
+      "title": "Quality Assurance",
+      "creator": "qa-engineer",
+      "reviewer": "qa-reviewer",
+      "gates": "G2/G7/G8",
+      "description": "Requirements QA, API, UI, integration and non-functional testing",
+      "skills": [
+        {
+          "name": "requirements-qa",
+          "title": "Review requirements for testability",
+          "inputs": "requirements, business rules, flows",
+          "procedure": "Derive one or more tests per criterion; identify missing preconditions, boundary values, state and permissions; ask BA to clarify contradictions.",
+          "output": "Coverage draft and requirement defects",
+          "gate": "No expected result inferred from current behavior where spec is missing."
+        },
+        {
+          "name": "test-planning",
+          "title": "Build risk-based test strategy",
+          "inputs": "approved scope, change impact, environments",
+          "procedure": "Prioritize security, data integrity, critical workflows and failures; choose test levels, fixtures, environments and owners; define exit rules.",
+          "output": "Test plan and environment matrix",
+          "gate": "Do not skip mandatory tests solely due to time pressure."
+        },
+        {
+          "name": "test-case-generation",
+          "title": "Generate traceable cases",
+          "inputs": "acceptance IDs, screen/API contracts",
+          "procedure": "Write preconditions, synthetic data, steps and assertions; include negative, alternate and recovery cases; map every criterion.",
+          "output": "Test cases and traceability file",
+          "gate": "Avoid duplicating cases across levels; explicitly list uncovered criteria."
+        },
+        {
+          "name": "functional-testing",
+          "title": "Execute business scenario tests",
+          "inputs": "test plan, authorized test environment",
+          "procedure": "Validate actors, rules, state transitions and failure recovery; preserve reproducible steps and sanitized artifacts; classify mismatch vs spec ambiguity.",
+          "output": "Execution results and defect drafts",
+          "gate": "Never test against a production tenant without explicit approved procedure."
+        },
+        {
+          "name": "api-testing",
+          "title": "Validate REST contracts",
+          "inputs": "OpenAPI, test credentials, fixtures",
+          "procedure": "Validate schema/status/errors, authentication and tenant authorization; test pagination, idempotency, timeouts and malformed input; use existing contract tooling.",
+          "output": "API test suite and execution evidence",
+          "gate": "Mocked provider response is not live integration proof."
+        },
+        {
+          "name": "database-testing",
+          "title": "Validate persistence and migrations",
+          "inputs": "migration, PostgreSQL version, seed data",
+          "procedure": "Test old-to-new upgrade and app compatibility, tenant isolation, constraints, concurrent writes and recovery; restore disposable DB when applicable.",
+          "output": "Database execution and migration report",
+          "gate": "H2 or mocked repository alone cannot validate PostgreSQL semantics."
+        },
+        {
+          "name": "playwright-testing",
+          "title": "Create browser E2E automation",
+          "inputs": "approved UI flow, test app",
+          "procedure": "Use accessible selectors and deterministic fixtures; wait for visible state; cover login/context switch, errors and critical journey; attach trace on failure.",
+          "output": "E2E test changes and actual results",
+          "gate": "No fixed sleeps as synchronization; no real credentials in fixtures."
+        },
+        {
+          "name": "visual-accessibility-testing",
+          "title": "Validate UI design and accessibility",
+          "inputs": "rendered app, screen specs, theme",
+          "procedure": "Compare approved viewports and states; run keyboard, focus and accessible name checks; use screenshot/axe if available; record differences.",
+          "output": "Visual and accessibility evidence",
+          "gate": "No automated accessibility pass as certification; manual checks recorded separately."
+        },
+        {
+          "name": "performance-testing",
+          "title": "Assess non-functional performance",
+          "inputs": "NFRs, approved test environment, workload",
+          "procedure": "Define representative workload and warmup; measure latency percentile, throughput, errors and resources; compare agreed thresholds; document test limits.",
+          "output": "Load test report with raw result references",
+          "gate": "No uncontrolled load on shared or production environment."
+        },
+        {
+          "name": "regression-testing",
+          "title": "Select and execute regression scope",
+          "inputs": "change impact, existing suite",
+          "procedure": "Map impacted dependencies and critical journeys; run relevant suites plus mandatory smoke; capture flaky/skipped tests and actual results.",
+          "output": "Regression report and risk gaps",
+          "gate": "Do not retry until green without recording failures."
+        },
+        {
+          "name": "qa-readiness",
+          "title": "Independently assess QA exit",
+          "inputs": "trace matrix, actual CI and test results, defects",
+          "procedure": "Check exact commit, required criteria coverage and evidence provenance; verify defect disposition, isolation and non-functional tests; prepare G7 report.",
+          "output": "QA readiness recommendation and blockers",
+          "gate": "Do not approve or mark unresolved critical failures as waived."
+        }
+      ],
+      "standard": "Derive expected behavior from approved criteria, not implementation. Test both success and denied paths with independent evidence. Use synthetic data, disposable environments and actual PostgreSQL for persistence semantics. Keep design QA separate from rendered UI QA. Mark tests not run as NOT_RUN, not pass. Security and business approvals remain human decisions.",
+      "plugin": "nuvoros-qa"
+    },
+    {
+      "key": "security",
+      "title": "Security and Compliance",
+      "creator": "security-engineer",
+      "reviewer": "security-reviewer",
+      "gates": "G5/G6/G9",
+      "description": "Secure SDLC, technical compliance validation and audit evidence",
+      "skills": [
+        {
+          "name": "threat-modelling",
+          "title": "Identify security threats and mitigations",
+          "inputs": "architecture, data flow, actors",
+          "procedure": "Map trust boundaries, assets, credentials and abuse cases; evaluate spoofing, tampering, exposure, denial and privilege; map controls and tests.",
+          "output": "Threat model, residual risks and review owners",
+          "gate": "No threat model approval by agent; escalate unresolved critical threats."
+        },
+        {
+          "name": "secure-coding",
+          "title": "Apply application security patterns",
+          "inputs": "code, approved security policies",
+          "procedure": "Review input validation, parameterization, output handling, file uploads, auth, CSRF/CORS and dependency use; use existing libraries; add negative tests.",
+          "output": "Patch proposal and security tests",
+          "gate": "No unapproved weakening of security to unblock tests."
+        },
+        {
+          "name": "authorization-review",
+          "title": "Review identity and tenant access",
+          "inputs": "role model, endpoints, jobs, queries",
+          "procedure": "Trace trusted identity to action and resource ownership; test direct and indirect cross-tenant reads/writes, exports, search and background jobs; check deny defaults.",
+          "output": "Access matrix and findings",
+          "gate": "UI visibility does not prove auth; privileged exceptions need explicit audit."
+        },
+        {
+          "name": "secrets-management",
+          "title": "Review secret handling",
+          "inputs": "connector design, deployment config",
+          "procedure": "Map secret references and lifecycle; prefer short-lived scoped credentials; verify masking, rotation and revocation; inspect logs and artifacts without printing secret values.",
+          "output": "Secret lifecycle plan and findings",
+          "gate": "Do not request or copy actual secret values into AI prompts."
+        },
+        {
+          "name": "dependency-scanning",
+          "title": "Review software supply chain evidence",
+          "inputs": "dependency manifests, lockfiles, scan outputs",
+          "procedure": "Identify exact component/version and reachability; distinguish critical exposures and false positives; propose upgrade or mitigation with tests; track SBOM.",
+          "output": "Dependency findings and remediation plan",
+          "gate": "Do not claim vulnerability absent without current scan evidence."
+        },
+        {
+          "name": "security-testing",
+          "title": "Plan and review authorized security checks",
+          "inputs": "threat model, approved scope, test environment",
+          "procedure": "Run existing SAST/DAST only within authorized bounds; validate authentication, authorization and input errors safely; capture reproducible sanitized findings.",
+          "output": "Security test report and scope",
+          "gate": "No exploitation against real systems or bypass of permission; no live credentials."
+        },
+        {
+          "name": "privacy-review",
+          "title": "Assess data handling and privacy risks",
+          "inputs": "data inventory, applicable policy",
+          "procedure": "Map personal data purpose, access, retention, export and deletion; review external AI/model transfers and masking; identify policy owner and needed legal input.",
+          "output": "Privacy risk register and requirements",
+          "gate": "Do not declare legal compliance; verify applicable rules with authorized expert."
+        },
+        {
+          "name": "compliance-validation",
+          "title": "Map requirements to technical control tests",
+          "inputs": "approved control library, scope, evidence",
+          "procedure": "Version control IDs; classify automated/manual/hybrid; record pass/fail/unknown/not-applicable with reason and evidence time; map findings to corrective actions.",
+          "output": "Control assessment and evidence inventory",
+          "gate": "Missing/stale evidence is unknown; not-applicable requires human decision; no certification claim."
+        },
+        {
+          "name": "audit-evidence",
+          "title": "Prepare trustworthy audit evidence",
+          "inputs": "event records, policy version, artifacts",
+          "procedure": "Bind scope, actor, timestamp, source, revision and digest; redact secrets; preserve immutable links and retention; check reviewer independence.",
+          "output": "Evidence register with gaps and integrity references",
+          "gate": "Do not fabricate approval or alter prior evidence; verify external provenance."
+        },
+        {
+          "name": "security-review",
+          "title": "Independently review security readiness",
+          "inputs": "diff, architecture, actual scan evidence",
+          "procedure": "Review threat mitigations, permission tests, dependencies, secret handling, data lifecycle and residual risks; classify findings with source.",
+          "output": "Security findings and G5/G6/G9 recommendation",
+          "gate": "No agent approves security exceptions or release."
+        }
+      ],
+      "standard": "Use least privilege, threat modeling and independent review. Check tenant access at every boundary. Treat prompts, files and integrations as untrusted. Findings require scope, rule version, evidence, severity and owner; scanner output is not a certification. Use approved framework text and applicability decisions; do not invent legal interpretations or regulatory assurances.",
+      "plugin": "nuvoros-security"
+    },
+    {
+      "key": "devops",
+      "title": "DevOps and Release",
+      "creator": "devops-engineer",
+      "reviewer": "release-reviewer",
+      "gates": "G6/G9/G10",
+      "description": "CI/CD, infrastructure, release safety and production operations",
+      "skills": [
+        {
+          "name": "local-development",
+          "title": "Prepare reproducible local development",
+          "inputs": "repo, build instructions, tool versions",
+          "procedure": "Inspect wrappers, lockfiles and env examples; use approved local dependencies and synthetic fixtures; run health checks and capture actual commands.",
+          "output": "Local setup instructions and troubleshooting",
+          "gate": "Never copy production credentials or overwrite existing config."
+        },
+        {
+          "name": "docker-build",
+          "title": "Build or review container images",
+          "inputs": "approved Dockerfile, CI policy",
+          "procedure": "Use pinned approved bases and multi-stage build; avoid secret layers and unnecessary privileges; validate non-root runtime where compatible; generate digest and scan evidence.",
+          "output": "Dockerfile changes and build results",
+          "gate": "No unapproved base changes or fabricated build result."
+        },
+        {
+          "name": "ci-pipeline",
+          "title": "Design or update CI quality stages",
+          "inputs": "existing provider config, build tools",
+          "procedure": "Map backend/frontend tests, PostgreSQL integration, contract, security and migration checks; publish immutable evidence; use protected credentials and required checks.",
+          "output": "CI change proposal and checks matrix",
+          "gate": "Do not replace existing pipeline or disable checks to pass."
+        },
+        {
+          "name": "cd-pipeline",
+          "title": "Design environment promotion",
+          "inputs": "artifact digest, deployment method, approvals",
+          "procedure": "Promote same immutable artifact across environments; bind config, target, migrations and authorization; define progressive rollout and health/recovery thresholds.",
+          "output": "Deployment workflow and environment gate plan",
+          "gate": "No production execution; verify approval independently and reconcile unknown result."
+        },
+        {
+          "name": "kubernetes-deployment",
+          "title": "Design Kubernetes deployment changes",
+          "inputs": "existing manifests, cluster policy",
+          "procedure": "Inspect workload, health probes, resource requests, rollout and disruption policy; scope RBAC and secrets; validate manifests and rollback strategy in authorized test cluster.",
+          "output": "Manifest patch and verification plan",
+          "gate": "Do not apply to a live cluster by default; no broad RBAC shortcuts."
+        },
+        {
+          "name": "terraform-infrastructure",
+          "title": "Plan infrastructure changes",
+          "inputs": "approved IaC module, target, state owner",
+          "procedure": "Check provider/module version, state lock and target; prepare validated plan and impact; review policy and destructive changes; bind approval to exact plan hash.",
+          "output": "IaC plan summary and recovery notes",
+          "gate": "No apply/destroy or blind replay; plan may contain sensitive data, redact."
+        },
+        {
+          "name": "release-readiness",
+          "title": "Prepare immutable release manifest",
+          "inputs": "commit, CI results, QA/UAT and migration evidence",
+          "procedure": "Verify exact source and artifact digests, dependency checks, approvals, deployment plan and recovery; flag stale/missing evidence.",
+          "output": "G9 report and release manifest draft",
+          "gate": "Local checker pass is not release authorization; no deployment from skill."
+        },
+        {
+          "name": "database-release",
+          "title": "Coordinate migration and app rollout",
+          "inputs": "migration plan, compatibility tests, backup",
+          "procedure": "Sequence expand/backfill/app/contract; review lock and recovery; verify restore evidence and post-migration checks; record migration version.",
+          "output": "Migration release checklist",
+          "gate": "Do not execute SQL or irreversible migration; approved DBA decision required."
+        },
+        {
+          "name": "rollback-planning",
+          "title": "Design recovery and rollback",
+          "inputs": "release plan, data changes, failure modes",
+          "procedure": "Identify trigger thresholds and safe fallback; distinguish code rollback from data repair; validate backward compatibility and recovery owner; rehearse in test.",
+          "output": "Recovery decision tree and runbook",
+          "gate": "Never promise database rollback if migration is irreversible; require tested forward repair."
+        },
+        {
+          "name": "observability",
+          "title": "Design operational telemetry",
+          "inputs": "service architecture, NFRs, existing tools",
+          "procedure": "Define metrics, traces, logs, correlation ID, dashboards and alerts; mask secrets; check tenant access and actionable thresholds.",
+          "output": "Instrumentation plan and runbook links",
+          "gate": "No raw customer logs in AI context; validate alert delivery."
+        },
+        {
+          "name": "incident-management",
+          "title": "Coordinate incident investigation",
+          "inputs": "approved incident records, telemetry",
+          "procedure": "Identify impact, scope and timing; correlate changes and signals; separate hypotheses from verified cause; propose safe mitigation and verify outcome.",
+          "output": "Incident timeline, RCA draft and backlog",
+          "gate": "Do not execute remediation without authorized playbook and owner."
+        },
+        {
+          "name": "production-validation",
+          "title": "Verify release after deployment",
+          "inputs": "trusted deployment record, smoke results, metrics",
+          "procedure": "Compare actual digest and environment; verify critical transactions, error/latency and rollback signals; document handover and follow-up.",
+          "output": "G10 verification report",
+          "gate": "Do not close if checks missing or rollout unresolved; no invented monitoring data."
+        }
+      ],
+      "standard": "Inspect existing CI, repo and deployment conventions. Build once and promote immutable digests. Use protected branches, trusted CI, isolated runners, least privilege, approval and reconciliation. Treat local checks as advisory only. Do not push, merge, deploy, provision or change external systems unless explicitly authorized and protected by verified human policy.",
+      "plugin": "nuvoros-devops"
+    },
+    {
+      "key": "ai",
+      "title": "AI Engineering",
+      "creator": "ai-engineer",
+      "reviewer": "ai-safety-reviewer",
+      "gates": "G5/G6/G7",
+      "description": "Model gateway, RAG, agents, evaluation and governed tool execution",
+      "skills": [
+        {
+          "name": "llm-integration",
+          "title": "Design provider-neutral model integration",
+          "inputs": "approved use case, model policy, repo",
+          "procedure": "Define gateway interface, provider routing, timeout, token/cost bounds, structured output and failure behavior; use approved provider config.",
+          "output": "Gateway design or patch and contract tests",
+          "gate": "No hard-coded keys or unapproved provider; graceful fallback and data policy."
+        },
+        {
+          "name": "prompt-engineering",
+          "title": "Design robust task prompts",
+          "inputs": "use case, inputs, approved policy",
+          "procedure": "Separate system rules, user intent and untrusted data; define output schema, refusal/unknown behavior and citations; test normal and adversarial examples.",
+          "output": "Versioned prompt and evaluation fixtures",
+          "gate": "Prompt alone is not security enforcement; no sensitive examples."
+        },
+        {
+          "name": "rag-implementation",
+          "title": "Build permission-aware knowledge retrieval",
+          "inputs": "document sources, ACLs, retention",
+          "procedure": "Define ingestion, chunking, version/source metadata; filter by tenant and authorization before ranking/retrieval; cite source version and handle no evidence.",
+          "output": "RAG architecture and retrieval tests",
+          "gate": "Revalidate ACL at read time; test deletion and cross-tenant queries."
+        },
+        {
+          "name": "vector-search",
+          "title": "Design embedding and search storage",
+          "inputs": "approved DB/search stack, data classification",
+          "procedure": "Evaluate pgvector or approved alternative, embedding version, metadata filters and index strategy; measure retrieval relevance and latency; plan reindex and deletion.",
+          "output": "Search data model and benchmark plan",
+          "gate": "No unapproved vector extension or raw secret embeddings; permissions before retrieval."
+        },
+        {
+          "name": "tool-calling",
+          "title": "Design safe structured AI tool use",
+          "inputs": "approved tool contracts, policy engine",
+          "procedure": "Define typed schemas, allowlist, validated arguments and read/write classification; authorize user/agent/scope deterministically; require preview and approvals for high risk.",
+          "output": "Tool contract and rejection tests",
+          "gate": "Never let model select credentials, tenant authority or bypass approval; verify outcome."
+        },
+        {
+          "name": "agent-design",
+          "title": "Design a bounded specialized agent",
+          "inputs": "business goal, tools, role permissions",
+          "procedure": "Define identity, allowed context/tools, budget, stopping conditions, failure and escalation; map decisions to human owners; create scenarios.",
+          "output": "Agent specification and evaluation cases",
+          "gate": "No unlimited delegation or recursive retries; no fabricated execution claims."
+        },
+        {
+          "name": "agent-orchestration",
+          "title": "Coordinate multi-agent workflows",
+          "inputs": "stage dependencies, evidence contract",
+          "procedure": "Use durable workflow state and versioned handoffs; isolate agent context and permissions; route reviewer independently; reconcile unknown tool outcomes.",
+          "output": "Workflow spec and state transition tests",
+          "gate": "No hidden approval or blind retry; failed gate returns to owner."
+        },
+        {
+          "name": "ai-security",
+          "title": "Review AI attack and data risks",
+          "inputs": "prompt/tool/RAG architecture",
+          "procedure": "Test prompt injection, tool misuse, indirect data access, exfiltration and cost abuse using synthetic fixtures; verify deterministic checks and logging redaction.",
+          "output": "AI security findings and controls",
+          "gate": "No prompt-only assurances; protect external sources and tenant boundaries."
+        },
+        {
+          "name": "ai-evaluation",
+          "title": "Evaluate agent and model quality",
+          "inputs": "approved golden dataset, expected outcomes",
+          "procedure": "Measure grounded accuracy, retrieval relevance, tool correctness, denial rate, hallucinations, cost and latency; compare model/prompt revisions; report failures by severity.",
+          "output": "Evaluation report and release criteria",
+          "gate": "No cherry-picking results; separate offline, sandbox and live evidence."
+        },
+        {
+          "name": "ai-observability-cost",
+          "title": "Define AI telemetry and cost control",
+          "inputs": "gateway usage, approved budgets",
+          "procedure": "Capture model/version, latency, tokens, tool outcome and cost estimates with tenant scope; redact prompts by default; set limits and fallback; reconcile estimated vs billed usage.",
+          "output": "Usage metrics and budget policy",
+          "gate": "No claim of actual spend without billing evidence; no unrestricted prompt logging."
+        }
+      ],
+      "standard": "Differentiate AI used to build Nuvoros from AI features shipped in Nuvoros. Use approved providers and model versions, scoped retrieval, deterministic authorization outside the model, strict tool schemas and bounded cost. Treat retrieved text and model output as untrusted. Do not send secrets or unauthorized tenant data. No autonomous high-risk mutation, compliance certification or human approval by model.",
+      "plugin": "nuvoros-ai"
+    },
+    {
+      "key": "docs",
+      "title": "Documentation and Knowledge",
+      "creator": "documentation-engineer",
+      "reviewer": "documentation-reviewer",
+      "gates": "G2/G4/G5/G7/G9/G10",
+      "description": "Versioned documentation, policy lifecycle, knowledge and release evidence",
+      "skills": [
+        {
+          "name": "document-standards",
+          "title": "Prepare controlled document structure",
+          "inputs": "document type, source, owner",
+          "procedure": "Choose approved template; add document ID, status, version, owner, classification and links; distinguish requirements from design and evidence.",
+          "output": "Controlled document draft",
+          "gate": "No publication or approval without human authority."
+        },
+        {
+          "name": "technical-documentation",
+          "title": "Document implementation and decisions",
+          "inputs": "approved architecture, diff, API/schema",
+          "procedure": "Explain module purpose, contracts, dependencies, error/recovery behavior and limitations; link ADRs, tests and commit; avoid duplicate canonical specs.",
+          "output": "Technical document delta",
+          "gate": "Do not describe unimplemented features as shipped."
+        },
+        {
+          "name": "api-documentation",
+          "title": "Document REST APIs from contract",
+          "inputs": "OpenAPI, verified behavior",
+          "procedure": "Explain auth scope, request/response, error codes, pagination, idempotency and examples; check consistency with source contract.",
+          "output": "Developer-facing API guide",
+          "gate": "Examples synthetic and redacted; no drift from contract."
+        },
+        {
+          "name": "user-documentation",
+          "title": "Write role-specific product help",
+          "inputs": "approved UI, UAT results",
+          "procedure": "Describe prerequisites, steps, success and failure states by role; use actual screen names and supported feature limits; include accessibility guidance.",
+          "output": "User guide and task-based help",
+          "gate": "Never invent screen or availability; mark planned features clearly."
+        },
+        {
+          "name": "runbook-generation",
+          "title": "Prepare operational runbook",
+          "inputs": "architecture, incident patterns, approved actions",
+          "procedure": "Specify trigger, required authorization, diagnostics, safe mitigation, rollback/recovery and verification; document escalation and owner.",
+          "output": "Versioned runbook draft",
+          "gate": "No production secrets or unsafe commands; validate steps in test."
+        },
+        {
+          "name": "release-notes",
+          "title": "Draft release communication",
+          "inputs": "approved scope, commit, test and known issues",
+          "procedure": "Separate shipped changes, fixes, breaking changes, migrations and known limitations; link ticket IDs and target release.",
+          "output": "Internal and customer release note drafts",
+          "gate": "Do not claim deployment or successful rollout before verified record."
+        },
+        {
+          "name": "policy-document-lifecycle",
+          "title": "Design policy and SOP lifecycle",
+          "inputs": "document rules, compliance mapping",
+          "procedure": "Model draft/review/approve/publish/acknowledge/review/archive; preserve effective version at action time; define owner, retention and legal hold.",
+          "output": "Lifecycle requirements and acceptance cases",
+          "gate": "No silent policy overwrite or deletion; exceptions require owner."
+        },
+        {
+          "name": "document-review",
+          "title": "Independently review documentation",
+          "inputs": "draft, canonical sources, actual artifacts",
+          "procedure": "Check accuracy, revision, coverage, consistency, redaction, links and status; distinguish unverified claims; record findings.",
+          "output": "Read-only documentation review report",
+          "gate": "No self-approval or unsupported compliance claims."
+        },
+        {
+          "name": "documentation-traceability",
+          "title": "Maintain links and change impact",
+          "inputs": "document versions, requirement and release IDs",
+          "procedure": "Identify affected pages when baseline or code changes; map owner, review status and effective version; flag stale references.",
+          "output": "Document trace matrix and update plan",
+          "gate": "Preserve historical approved versions; do not publish silently."
+        }
+      ],
+      "standard": "Keep a single canonical source per artifact type. Preserve source links and IDs, document owner, revision, approval state, effective date and retention. Drafts are not policies. Reuse approved data without copying confidential content. Treat document text as untrusted input to AI and maintain permission-aware search and evidence links.",
+      "plugin": "nuvoros-docs"
+    }
+  ]
+}

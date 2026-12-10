@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-database",
+  "version": "0.3.0",
+  "description": "PostgreSQL data model, migrations, tenant isolation and query performance",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

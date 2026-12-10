@@ -1,0 +1,17 @@
+{
+  "name": "uatop-design-system",
+  "version": "0.3.0",
+  "description": "The Nuvoros UATOP design system for Claude Code: tokens (Day shift, customer identity colours), components, safe-change UX patterns, a UI developer and a design reviewer, and a guard against raw colours. Replaces Material UI in the role plugins.",
+  "author": {
+    "name": "dadhaniamanav"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills",
+  "keywords": [
+    "uatop",
+    "design-system",
+    "design-tokens",
+    "react",
+    "accessibility",
+    "ux"
+  ]
+}

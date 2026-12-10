@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-backend",
+  "version": "0.3.0",
+  "description": "Java, Spring Boot, API, security and domain services",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

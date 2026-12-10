@@ -1,67 +1,77 @@
-# unified-agent-skills
+# unified-agent-skills | 0.3.0
 
-Claude Code plugins for building **Nuvoros CloudOps**, the console MSP engineers and their
-customers use to see, change and govern AWS estates: inventory, cost, Terraform plans,
-approvals and jobs. The plugins teach Claude the platform's rules (skills), give it specialist
-roles (agents), and block the mistakes that are costly in a product that changes customer clouds
-(hooks).
+Claude Code plugins for building **Nuvoros UATOP, the Unified Autonomous Technology Operations
+Platform**. UATOP observes, plans, changes and governs customers' technology estates (cloud first,
+AWS first), with AI agents and people working in one governed lifecycle: every change is a job
+with a preview, policy checks, a human approval where policy requires one, an audit trail and
+reconciliation when the outcome is unknown. The cloud operations console (`cloudops-backend`,
+`cloudops-frontend`) is the first module.
 
-| Plugin | What it covers |
-|---|---|
-| **cloudops-kit** | Architecture invariants, Temporal workflows, Terraform/OpenTofu runner and module catalogue, AWS cross-account access, discovery and inventory, cost and FinOps, the Go customer agent, Kubernetes/EKS, Ansible, security review, testing, definition of done |
-| **cloudops-design-system** | Design tokens (Day shift), the component catalogue, safe-change UX patterns and voice, design review |
+Two layers, one marketplace:
 
-They build on the general-purpose kits in
-[Backend-Plugins-Java](https://github.com/dadhaniamanav/Backend-Plugins-Java):
-`java-spring-kit` (Java 25 + Spring Boot + PostgreSQL) and `react-frontend-kit` (React + Vite +
-TypeScript). Install those too; the CloudOps skills point to them for language-level rules and
-don't repeat them.
+| Layer | Plugins | What it gives Claude |
+|---|---|---|
+| **Role plugins** (SDLC) | `nuvoros-core` + 12 specialties: `-product`, `-ba`, `-design`, `-architecture`, `-backend`, `-frontend`, `-database`, `-qa`, `-security`, `-devops`, `-ai`, `-docs` | A risk-based SDLC with gates G0–G10, structured handoffs bound to source revisions, a creator and an independent read-only reviewer per specialty, offline gate and handoff checks. Skills are **commands you run** (`/nuvoros-ba:frs-generation NDP-123`). No hooks. |
+| **Domain plugins** (UATOP) | `uatop-kit`, `uatop-design-system` | The platform's rules (scope, job lifecycle, plan/approve/apply, autonomy), specialist agents (Temporal, Terraform, AWS, Go agent, platform), the design system, and **guard hooks** that block the costly mistakes. Skills load automatically and win on UATOP-specific points. |
+
+Confirmed stack: Java 25 + Spring Boot 4.2, React + TypeScript (Vite) with the UATOP design
+system (**not Material UI**), PostgreSQL/Flyway, Temporal, Terraform/OpenTofu, a Go customer
+agent, EKS. See `plugins/nuvoros-core/references/technology-standards.md` and
+`docs/FOUNDATION-DECISIONS.md`.
 
 ## Install
 
-In Claude Code:
-
 ```
 /plugin marketplace add dadhaniamanav/unified-agent-skills
-/plugin install cloudops-kit@unified-agent-skills
-/plugin install cloudops-design-system@unified-agent-skills
-
-/plugin marketplace add dadhaniamanav/Backend-Plugins-Java
-/plugin install java-spring-kit@backend-plugins-java
-/plugin install react-frontend-kit@backend-plugins-java
+/plugin install uatop-kit@unified-agent-skills
+/plugin install uatop-design-system@unified-agent-skills
+/plugin install nuvoros-core@unified-agent-skills
 ```
 
-Restart Claude Code (or run `/reload-plugins`) so the hooks load. `/plugin` lists what is
-installed; skills appear as `/cloudops-kit:<skill>` and agents under `/agents`.
+Then the role plugins you need (all thirteen are in `docs/INSTALL-COMMANDS.md`). Restart Claude
+Code or run `/reload-plugins` so the guards load. For a team, put the marketplace and the enabled
+plugins in the repo's `.claude/settings.json` (`extraKnownMarketplaces`, `enabledPlugins`).
 
-For a team, add the marketplace and the enabled plugins to the repo's `.claude/settings.json`
-(`extraKnownMarketplaces` and `enabledPlugins`) so everyone gets them.
+**Coming from 0.2.x:** `cloudops-kit` and `cloudops-design-system` were renamed to `uatop-kit` and
+`uatop-design-system`. Uninstall the old two first; `docs/INSTALL-COMMANDS.md` has the commands
+and the renamed skills and agents.
 
-**Upgrade:** `/plugin marketplace update unified-agent-skills`, then reinstall or restart.
-**Remove:** `/plugin uninstall cloudops-kit@unified-agent-skills`.
+The general-purpose `java-spring-kit` and `react-frontend-kit`
+([Backend-Plugins-Java](https://github.com/dadhaniamanav/Backend-Plugins-Java)) are optional:
+when installed they remain the language-level rules the domain skills refer to.
 
-## cloudops-kit
+## Start a ticket
 
-**Start every ticket with `cloudops-feature-workflow`.** It says which skill and agent applies
-to each step.
+```
+/nuvoros-core:sdlc NDP-123                  # profile and earliest open gate
+/nuvoros-ba:ba-intake NDP-123
+/nuvoros-architecture:solution-fit-gap NDP-123
+/nuvoros-design:screen-specification NDP-123
+/nuvoros-core:quality-gate NDP-123 G5
+```
 
-Skills: `cloudops-feature-workflow`, `cloudops-architecture`, `temporal-workflows`,
-`terraform-runner`, `terraform-modules`, `aws-access`, `aws-discovery-inventory`,
-`cost-and-finops`, `go-agent`, `kubernetes-platform`, `ansible-automation`,
-`cloudops-security-review`, `cloudops-testing`, `cloudops-definition-of-done`.
+Claude loads `uatop-kit:uatop-feature-workflow` on its own when work starts; it maps every step to
+a gate, the role commands to run and the domain skills and agents to use. AI never authorizes a
+merge, Jira transition, publication or production deployment. See `docs/PILOT-AND-ROLLOUT.md` and
+`docs/SPECIALTY-CATALOGUE.md`.
 
-Agents:
+## uatop-kit
+
+Skills: `uatop-feature-workflow` (start here), `uatop-architecture` (invariants and autonomy
+rules), `temporal-workflows`, `terraform-runner`, `terraform-modules`, `aws-access`,
+`aws-discovery-inventory`, `cost-and-finops`, `go-agent`, `kubernetes-platform`,
+`ansible-automation`, `uatop-security-review`, `uatop-testing`, `uatop-definition-of-done`.
 
 | Agent | Role | Edits files |
 |---|---|---|
-| `cloudops-architect` | designs a feature: scope, workflow, permissions, data, API, UI states, task list | no |
+| `uatop-architect` | designs a feature: scope, workflow, permissions, data, API, UI states, task list | no |
 | `temporal-workflow-engineer` | workflows, activities, approvals, replay tests | yes |
 | `terraform-engineer` | modules and the runner; never applies | yes |
 | `aws-integration-engineer` | onboarding, assume-role, discovery, cost ingestion | yes |
 | `go-agent-engineer` | the customer-side agent and its protocol | yes |
 | `platform-engineer` | Docker, Helm, Kubernetes, Ansible, CI/CD | yes |
 | `iac-reviewer` | reviews HCL, IAM, Helm/Kubernetes, Ansible | no |
-| `cloudops-security-auditor` | CloudOps threat model audit, ship/no-ship verdict | no |
+| `uatop-security-auditor` | UATOP threat model audit, ship/no-ship verdict | no |
 
 Guards (hooks that block the tool call and say why):
 
@@ -79,32 +89,29 @@ Guards (hooks that block the tool call and say why):
 
 Every guard fails open: if a guard itself errors, the call is allowed and the status line says so.
 
-## cloudops-design-system
+## uatop-design-system
 
-Skills: `design-tokens` (ships `tokens.css` and `tokens.json` to copy into an app),
-`components` (ships `components.d.ts`, the prop contract for the 15 shared components, including
-`ItemList`, the default for lists: the system is "clean, not tabular" since 0.2.0),
-`ux-patterns`, `design-review`.
-
-Agents: `cloudops-ui-developer` (builds screens with the system) and `design-system-reviewer`
-(read-only review).
-
-Guard: raw hex colours in frontend source (`.tsx/.ts/.jsx/.css/...`) are blocked outside token
-and theme files, tests, stories and SVGs. Use the token for what the colour means.
-
-The visual reference for the system and the MVP screens lives in two claude.ai artifacts (private
-to the owner until shared).
+Skills: `design-tokens` (ships `tokens.css`, generated from `tokens.json`, including the
+customer identity colours), `components` (ships `components.d.ts`, the prop contract for the
+shared components; `ItemList` is the default for lists: "clean, not tabular"), `ux-patterns`,
+`design-review`. Agents: `uatop-ui-developer` and `design-system-reviewer` (read-only). Guard: raw
+hex colours in frontend source are blocked outside token and theme files, tests, stories and SVGs.
 
 ## Developing these plugins
 
 ```
-claude plugin validate plugins/cloudops-kit
-claude plugin test plugins/cloudops-kit
-claude plugin validate plugins/cloudops-design-system
-claude plugin test plugins/cloudops-design-system
-claude --plugin-dir plugins/cloudops-kit     # try it live without installing
+python scripts/validate_marketplace.py            # structure, catalogue, reviewer tools
+python -B -m unittest discover -s tests           # gate and handoff checks
+claude plugin validate .
+claude plugin test plugins/uatop-kit              # guard hooks
+claude plugin test plugins/uatop-design-system
+node plugins/uatop-design-system/skills/design-tokens/build-tokens.mjs --check plugins/uatop-design-system/skills/design-tokens/tokens.css
+claude --plugin-dir plugins/uatop-kit             # try a plugin live without installing
 ```
 
 Bump `version` in both the plugin's `plugin.json` and `.claude-plugin/marketplace.json` for each
-release. The credential and git guards are copied between this repo and Backend-Plugins-Java on
-purpose (each plugin must work alone); fix a bug in every copy.
+release. Role plugins must stay self-contained (`docs/EXTENDING.md`); domain plugins are marked
+`"category": "domain"` and must ship `hooks/hooks.json`. The credential and git guards are copied
+between this repo and Backend-Plugins-Java on purpose (each plugin must work alone); fix a bug in
+every copy. `CHANGELOG.md`, `SOURCE-NOTES.md` and `VALIDATION.md` record what changed, where it
+came from and what was actually checked.

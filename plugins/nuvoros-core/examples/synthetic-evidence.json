@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "feature_id": "DEMO-1",
+  "baseline_revision": "baseline-v1",
+  "commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "profile": "new-feature",
+  "profile_decision": {
+    "actor": "fixture-po",
+    "role": "product-owner",
+    "source": "synthetic-test-fixture",
+    "at": "2025-01-01T00:00:00Z",
+    "revision": "baseline-v1",
+    "profile": "new-feature"
+  },
+  "stages": {
+    "G0": {
+      "revision": "baseline-v1",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "product-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "product-owner",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G0-product-brief",
+          "type": "product-brief",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        }
+      ]
+    },
+    "G1": {
+      "revision": "baseline-v1",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "ba-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "ba-lead",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G1-discovery",
+          "type": "discovery",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        }
+      ]
+    },
+    "G2": {
+      "revision": "baseline-v1",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "requirements-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "product-owner",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G2-requirements",
+          "type": "requirements",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G2-acceptance-criteria",
+          "type": "acceptance-criteria",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        }
+      ]
+    },
+    "G3": {
+      "revision": "baseline-v1",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "process-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "ba-lead",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G3-process-flow",
+          "type": "process-flow",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G3-business-rules",
+          "type": "business-rules",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        }
+      ]
+    },
+    "G4": {
+      "revision": "baseline-v1",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "design-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "design-lead",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G4-screen-spec",
+          "type": "screen-spec",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G4-design-review",
+          "type": "design-review",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        }
+      ]
+    },
+    "G5": {
+      "revision": "baseline-v1",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "architecture-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "architecture-lead",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "baseline-v1"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G5-fit-gap",
+          "type": "fit-gap",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G5-technical-design",
+          "type": "technical-design",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G5-api-contract",
+          "type": "api-contract",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G5-data-design",
+          "type": "data-design",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        },
+        {
+          "id": "G5-security-review",
+          "type": "security-review",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "baseline-v1"
+        }
+      ]
+    },
+    "G6": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "code-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "tech-lead",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G6-pull-request",
+          "type": "pull-request",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G6-ci-build",
+          "type": "ci-build",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G6-unit-tests",
+          "type": "unit-tests",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G6-code-review",
+          "type": "code-review",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G6-security-scan",
+          "type": "security-scan",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "G7": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "qa-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "qa-lead",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G7-test-results",
+          "type": "test-results",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G7-traceability",
+          "type": "traceability",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G7-defect-disposition",
+          "type": "defect-disposition",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "G8": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "uat-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "product-owner",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G8-uat-results",
+          "type": "uat-results",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "G9": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "release-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "release-manager",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G9-release-manifest",
+          "type": "release-manifest",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G9-deployment-plan",
+          "type": "deployment-plan",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G9-recovery-plan",
+          "type": "recovery-plan",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G9-migration-review",
+          "type": "migration-review",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G9-security-approval",
+          "type": "security-approval",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "G10": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "baseline_revision": "baseline-v1",
+      "creator": {
+        "actor": "fixture-creator",
+        "role": "creator",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "reviewer": {
+        "actor": "fixture-reviewer",
+        "role": "production-reviewer",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "approval": {
+        "actor": "fixture-approver",
+        "role": "production-owner",
+        "source": "synthetic-test-fixture",
+        "at": "2025-01-01T00:00:00Z",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "decision": "approved",
+      "blockers": [],
+      "evidence": [
+        {
+          "id": "G10-deployment-record",
+          "type": "deployment-record",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G10-production-smoke",
+          "type": "production-smoke",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "id": "G10-operations-handover",
+          "type": "operations-handover",
+          "status": "pass",
+          "source": "synthetic-test-fixture",
+          "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    }
+  }
+}

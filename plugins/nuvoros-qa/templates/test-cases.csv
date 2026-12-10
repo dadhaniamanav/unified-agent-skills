@@ -1,0 +1,2 @@
+case_id,criterion_id,risk,preconditions,synthetic_data,steps,expected,actual,environment,commit_sha,status,evidence_ref,defect_id
+TC-EXAMPLE,AC-EXAMPLE,high,,,,,,,,NOT_RUN,,

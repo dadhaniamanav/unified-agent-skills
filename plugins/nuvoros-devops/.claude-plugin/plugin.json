@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-devops",
+  "version": "0.3.0",
+  "description": "CI/CD, infrastructure, release safety and production operations",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "feature_id": "",
+  "baseline_revision": "",
+  "commit_sha": null,
+  "specialty": "docs",
+  "status": "draft",
+  "source_refs": [],
+  "artifacts": [],
+  "criteria": [],
+  "blockers": [],
+  "verification": {
+    "status": "NOT_RUN",
+    "sources": []
+  },
+  "human_approval": "pending"
+}

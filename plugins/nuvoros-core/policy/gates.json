@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "policy_version": "0.1.0",
+  "gates": {
+    "G0": {
+      "name": "Product value",
+      "depends_on": [],
+      "evidence_types": [
+        "product-brief"
+      ],
+      "review_role": "product-reviewer",
+      "approval_role": "product-owner",
+      "revision_kind": "baseline"
+    },
+    "G1": {
+      "name": "Discovery",
+      "depends_on": [
+        "G0"
+      ],
+      "evidence_types": [
+        "discovery"
+      ],
+      "review_role": "ba-reviewer",
+      "approval_role": "ba-lead",
+      "revision_kind": "baseline"
+    },
+    "G2": {
+      "name": "Requirements",
+      "depends_on": [
+        "G1"
+      ],
+      "evidence_types": [
+        "requirements",
+        "acceptance-criteria"
+      ],
+      "review_role": "requirements-reviewer",
+      "approval_role": "product-owner",
+      "revision_kind": "baseline"
+    },
+    "G3": {
+      "name": "Process",
+      "depends_on": [
+        "G2"
+      ],
+      "evidence_types": [
+        "process-flow",
+        "business-rules"
+      ],
+      "review_role": "process-reviewer",
+      "approval_role": "ba-lead",
+      "revision_kind": "baseline"
+    },
+    "G4": {
+      "name": "Experience",
+      "depends_on": [
+        "G2",
+        "G3"
+      ],
+      "evidence_types": [
+        "screen-spec",
+        "design-review"
+      ],
+      "review_role": "design-reviewer",
+      "approval_role": "design-lead",
+      "revision_kind": "baseline"
+    },
+    "G5": {
+      "name": "Architecture",
+      "depends_on": [
+        "G2"
+      ],
+      "evidence_types": [
+        "fit-gap",
+        "technical-design",
+        "api-contract",
+        "data-design",
+        "security-review"
+      ],
+      "review_role": "architecture-reviewer",
+      "approval_role": "architecture-lead",
+      "revision_kind": "baseline"
+    },
+    "G6": {
+      "name": "Engineering",
+      "depends_on": [
+        "G4",
+        "G5"
+      ],
+      "evidence_types": [
+        "pull-request",
+        "ci-build",
+        "unit-tests",
+        "code-review",
+        "security-scan"
+      ],
+      "review_role": "code-reviewer",
+      "approval_role": "tech-lead",
+      "revision_kind": "commit"
+    },
+    "G7": {
+      "name": "QA",
+      "depends_on": [
+        "G6"
+      ],
+      "evidence_types": [
+        "test-results",
+        "traceability",
+        "defect-disposition"
+      ],
+      "review_role": "qa-reviewer",
+      "approval_role": "qa-lead",
+      "revision_kind": "commit"
+    },
+    "G8": {
+      "name": "Business acceptance",
+      "depends_on": [
+        "G7"
+      ],
+      "evidence_types": [
+        "uat-results"
+      ],
+      "review_role": "uat-reviewer",
+      "approval_role": "product-owner",
+      "revision_kind": "commit"
+    },
+    "G9": {
+      "name": "Release readiness",
+      "depends_on": [
+        "G7",
+        "G8"
+      ],
+      "evidence_types": [
+        "release-manifest",
+        "deployment-plan",
+        "recovery-plan",
+        "migration-review",
+        "security-approval"
+      ],
+      "review_role": "release-reviewer",
+      "approval_role": "release-manager",
+      "revision_kind": "commit"
+    },
+    "G10": {
+      "name": "Production verification",
+      "depends_on": [
+        "G9"
+      ],
+      "evidence_types": [
+        "deployment-record",
+        "production-smoke",
+        "operations-handover"
+      ],
+      "review_role": "production-reviewer",
+      "approval_role": "production-owner",
+      "revision_kind": "commit"
+    }
+  },
+  "profiles": {
+    "new-feature": {
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "optional_evidence": {
+        "G4": [
+          "screen-spec",
+          "design-review"
+        ],
+        "G5": [
+          "api-contract",
+          "data-design"
+        ],
+        "G9": [
+          "migration-review"
+        ]
+      },
+      "notes": "Full feature flow. Optional evidence only with recorded applicability decision.",
+      "dependencies": {
+        "G0": [],
+        "G1": [
+          "G0"
+        ],
+        "G2": [
+          "G1"
+        ],
+        "G3": [
+          "G2"
+        ],
+        "G4": [
+          "G2",
+          "G3"
+        ],
+        "G5": [
+          "G2"
+        ],
+        "G6": [
+          "G4",
+          "G5"
+        ],
+        "G7": [
+          "G6"
+        ],
+        "G8": [
+          "G7"
+        ],
+        "G9": [
+          "G7",
+          "G8"
+        ],
+        "G10": [
+          "G9"
+        ]
+      }
+    },
+    "minor-enhancement": {
+      "gates": [
+        "G2",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "optional_evidence": {
+        "G5": [
+          "api-contract",
+          "data-design"
+        ],
+        "G9": [
+          "migration-review"
+        ]
+      },
+      "notes": "Only for approved non-material scope, design and risk changes. Requirements and impact review still required.",
+      "dependencies": {
+        "G2": [],
+        "G5": [
+          "G2"
+        ],
+        "G6": [
+          "G5"
+        ],
+        "G7": [
+          "G6"
+        ],
+        "G8": [
+          "G7"
+        ],
+        "G9": [
+          "G7",
+          "G8"
+        ],
+        "G10": [
+          "G9"
+        ]
+      }
+    },
+    "bug-fix": {
+      "gates": [
+        "G2",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "optional_evidence": {
+        "G5": [
+          "api-contract",
+          "data-design"
+        ],
+        "G9": [
+          "migration-review"
+        ]
+      },
+      "notes": "Include reproduction, expected behavior, root cause and regression. Escalate material changes.",
+      "dependencies": {
+        "G2": [],
+        "G5": [
+          "G2"
+        ],
+        "G6": [
+          "G5"
+        ],
+        "G7": [
+          "G6"
+        ],
+        "G8": [
+          "G7"
+        ],
+        "G9": [
+          "G7",
+          "G8"
+        ],
+        "G10": [
+          "G9"
+        ]
+      }
+    },
+    "documentation": {
+      "gates": [
+        "G2",
+        "G7",
+        "G8"
+      ],
+      "optional_evidence": {},
+      "notes": "Non-executable documentation only. Use commit binding for QA and approval. No production software authorization.",
+      "dependencies": {
+        "G2": [],
+        "G7": [
+          "G2"
+        ],
+        "G8": [
+          "G7"
+        ]
+      }
+    },
+    "urgent-fix": {
+      "gates": [
+        "G2",
+        "G5",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10"
+      ],
+      "optional_evidence": {
+        "G5": [
+          "api-contract",
+          "data-design"
+        ],
+        "G9": [
+          "migration-review"
+        ]
+      },
+      "notes": "Expedite scheduling, never silently bypass authorization, mandatory security or verification.",
+      "dependencies": {
+        "G2": [],
+        "G5": [
+          "G2"
+        ],
+        "G6": [
+          "G5"
+        ],
+        "G7": [
+          "G6"
+        ],
+        "G8": [
+          "G7"
+        ],
+        "G9": [
+          "G7",
+          "G8"
+        ],
+        "G10": [
+          "G9"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "feature_id": "NDP-REPLACE",
+  "baseline_revision": "",
+  "commit_sha": "",
+  "profile": "new-feature",
+  "profile_decision": {
+    "actor": "",
+    "source": "",
+    "at": "",
+    "revision": "",
+    "role": "product-owner",
+    "profile": "new-feature"
+  },
+  "stages": {}
+}

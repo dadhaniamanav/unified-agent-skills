@@ -4,20 +4,114 @@
     "name": "dadhaniamanav"
   },
   "metadata": {
-    "description": "Claude Code plugins for building Nuvoros CloudOps: engineering skills, agents and guardrails, and the CloudOps design system."
+    "description": "Claude Code plugins for building Nuvoros UATOP, the Unified Autonomous Technology Operations Platform: role plugins for a gated, independently reviewed SDLC (nuvoros-*) and domain plugins with the platform rules, guards and design system (uatop-*).",
+    "version": "0.3.0"
   },
   "plugins": [
     {
-      "name": "cloudops-kit",
-      "source": "./plugins/cloudops-kit",
-      "description": "Skills, agents and enforced guardrails for Nuvoros CloudOps: Temporal workflows, Terraform/OpenTofu runners and modules, AWS cross-account access, discovery and cost, the Go customer agent, Kubernetes/EKS, Ansible, security and definition of done.",
-      "version": "0.1.0"
+      "name": "nuvoros-core",
+      "source": "./plugins/nuvoros-core",
+      "description": "Nuvoros product engineering foundation: risk-based SDLC, feature handoff, fit-gap, quality gates, Jira coordination and evidence checks.",
+      "version": "0.3.0",
+      "category": "role"
     },
     {
-      "name": "cloudops-design-system",
-      "source": "./plugins/cloudops-design-system",
-      "description": "The Nuvoros CloudOps design system for Claude Code: tokens (Day shift), components, safe-change UX patterns, a UI developer and a design reviewer, and a guard against raw colours.",
-      "version": "0.2.2"
+      "name": "nuvoros-product",
+      "source": "./plugins/nuvoros-product",
+      "description": "Product strategy, value, market validation and prioritization",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-ba",
+      "source": "./plugins/nuvoros-ba",
+      "description": "Discovery, requirements, process mapping and traceability",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-design",
+      "source": "./plugins/nuvoros-design",
+      "description": "User experience, UATOP design system and independent design QA",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-architecture",
+      "source": "./plugins/nuvoros-architecture",
+      "description": "Fit-gap, architecture, API contracts and integrations",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-backend",
+      "source": "./plugins/nuvoros-backend",
+      "description": "Java, Spring Boot, API, security and domain services",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-frontend",
+      "source": "./plugins/nuvoros-frontend",
+      "description": "React, design-system components, state, API integration and frontend quality",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-database",
+      "source": "./plugins/nuvoros-database",
+      "description": "PostgreSQL data model, migrations, tenant isolation and query performance",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-qa",
+      "source": "./plugins/nuvoros-qa",
+      "description": "Requirements QA, API, UI, integration and non-functional testing",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-security",
+      "source": "./plugins/nuvoros-security",
+      "description": "Secure SDLC, technical compliance validation and audit evidence",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-devops",
+      "source": "./plugins/nuvoros-devops",
+      "description": "CI/CD, infrastructure, release safety and production operations",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-ai",
+      "source": "./plugins/nuvoros-ai",
+      "description": "Model gateway, RAG, agents, evaluation and governed tool execution",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "nuvoros-docs",
+      "source": "./plugins/nuvoros-docs",
+      "description": "Versioned documentation, policy lifecycle, knowledge and release evidence",
+      "version": "0.3.0",
+      "category": "role"
+    },
+    {
+      "name": "uatop-kit",
+      "source": "./plugins/uatop-kit",
+      "description": "Domain skills, agents and enforced guardrails for Nuvoros UATOP (Unified Autonomous Technology Operations Platform): architecture invariants and autonomy rules, Temporal workflows, Terraform/OpenTofu runners and modules, AWS cross-account access, discovery and cost, the Go customer agent, Kubernetes/EKS, Ansible, security, testing and definition of done, mapped to the nuvoros-core SDLC gates.",
+      "version": "0.2.0",
+      "category": "domain"
+    },
+    {
+      "name": "uatop-design-system",
+      "source": "./plugins/uatop-design-system",
+      "description": "The Nuvoros UATOP design system for Claude Code: tokens (Day shift, customer identity colours), components, safe-change UX patterns, a UI developer and a design reviewer, and a guard against raw colours. Replaces Material UI in the role plugins.",
+      "version": "0.3.0",
+      "category": "domain"
     }
   ]
 }

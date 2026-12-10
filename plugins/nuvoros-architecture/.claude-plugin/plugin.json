@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-architecture",
+  "version": "0.3.0",
+  "description": "Fit-gap, architecture, API contracts and integrations",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

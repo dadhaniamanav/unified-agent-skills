@@ -1,0 +1,24 @@
+{
+  "product": "Nuvoros UATOP (Unified Autonomous Technology Operations Platform)",
+  "module": "",
+  "jira_project": "NDP",
+  "jira_site": "",
+  "confluence_space": "NUD",
+  "repositories": [],
+  "integration_branch": "",
+  "approved_adrs": [],
+  "policy_version": "0.1.0",
+  "stack": {
+    "backend": "Java 25 + Spring Boot 4.2 (Maven)",
+    "frontend": "React + TypeScript (Vite) with the UATOP design system (not Material UI)",
+    "database": "PostgreSQL (Flyway)",
+    "orchestration": "Temporal (Java SDK); Terraform/OpenTofu runners; Go customer agent"
+  },
+  "approved_model_providers": [],
+  "ci_required_checks": [],
+  "human_role_bindings": {},
+  "domain_plugins": [
+    "uatop-kit",
+    "uatop-design-system"
+  ]
+}

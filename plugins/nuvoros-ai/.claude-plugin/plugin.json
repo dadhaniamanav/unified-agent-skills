@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-ai",
+  "version": "0.3.0",
+  "description": "Model gateway, RAG, agents, evaluation and governed tool execution",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

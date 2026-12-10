@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-qa",
+  "version": "0.3.0",
+  "description": "Requirements QA, API, UI, integration and non-functional testing",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

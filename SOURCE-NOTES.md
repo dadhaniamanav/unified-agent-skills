@@ -1,0 +1,12 @@
+# Source and adaptation notes
+- AI Agent Planning.docx: ten-stage lifecycle, shared artefacts, independent review, human sign-off, traceability, rework and orchestration. Added G0 product planning and explicit risk profiles as proposals.
+- frappe-dev-1.7.0-rc.2.zip: marketplace and plugin manifests, role-based agent model policy, Jira task-start, read-only delivery-check, BA intake and reviewer patterns. Adapted the concepts, not implementation code. Source contains 79 skill entrypoints; this release is the new core rather than a port of those skills.
+- Nuvoros BRD/HLD/backlog (8 Dec 2026 amendment): AWS-first, control-plane/execution separation, existing application/tenant and Git delivery work, candidate gaps remain unapproved. References: https://manavdadhania.atlassian.net/wiki/spaces/NUD/pages/1146902 and https://manavdadhania.atlassian.net/wiki/spaces/NUD/pages/1081366 and https://manavdadhania.atlassian.net/wiki/spaces/NUD/pages/1015830. Prior conversation review, not a new source audit.
+- User confirmed Java Spring Boot, React, Material UI and PostgreSQL. All other library choices are candidates subject to existing ADRs.
+- Claude Code official plugin documentation: https://code.claude.com/docs/en/plugins and https://code.claude.com/docs/en/plugin-marketplaces used for manifest and installation conventions.
+
+## 0.2.0 specialty expansion
+The original AI Agent Planning SDLC and Frappe marketplace are the reference for lifecycle, specialized agents, independent review, reusable skills and structured handoffs. Nuvoros v0.1.0 is the preserved implementation baseline. New technology-specific procedures and illustrative snippets are original proposed Nuvoros conventions, not copied Frappe implementations. Actual product repository and ADRs remain authoritative. Claude Code plugin structure checked against https://code.claude.com/docs/en/plugins-reference and https://code.claude.com/docs/en/sub-agents; live client not available.
+
+## 0.3.0 UATOP adaptation
+The 0.2.0 package arrived as `nuvoros-engineering-0.2.0.zip` (2026-12-10). The "React + Material UI" line above is superseded: the console is built on the UATOP (formerly CloudOps) design system, a product owner decision of 2026-11-29. The technology baseline now comes from the actual repositories (`cloudops-backend` pom.xml, `cloudops-frontend` package.json) and the existing `cloudops-kit` / `cloudops-design-system` plugins, which were merged in as the domain layer.

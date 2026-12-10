@@ -1,0 +1,818 @@
+[
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "product",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-PRODUCT-01",
+        "ref": "plugins/nuvoros-product/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-PRODUCT-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-PRODUCT-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-PRODUCT-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-PRODUCT-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-PRODUCT-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-PRODUCT-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "ba",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-BA-01",
+        "ref": "plugins/nuvoros-ba/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BA-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "design",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-DESIGN-01",
+        "ref": "plugins/nuvoros-design/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DESIGN-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DESIGN-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DESIGN-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DESIGN-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DESIGN-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DESIGN-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "architecture",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-ARCHITECTURE-01",
+        "ref": "plugins/nuvoros-architecture/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-ARCHITECTURE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-ARCHITECTURE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-ARCHITECTURE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-ARCHITECTURE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-ARCHITECTURE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-ARCHITECTURE-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "backend",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-BACKEND-01",
+        "ref": "plugins/nuvoros-backend/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BACKEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BACKEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BACKEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BACKEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BACKEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-BACKEND-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "frontend",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-FRONTEND-01",
+        "ref": "plugins/nuvoros-frontend/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-FRONTEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-FRONTEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-FRONTEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-FRONTEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-FRONTEND-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-FRONTEND-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "database",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-DATABASE-01",
+        "ref": "plugins/nuvoros-database/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DATABASE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DATABASE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DATABASE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DATABASE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DATABASE-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DATABASE-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "qa",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-QA-01",
+        "ref": "plugins/nuvoros-qa/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-QA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-QA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-QA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-QA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-QA-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-QA-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "security",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-SECURITY-01",
+        "ref": "plugins/nuvoros-security/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-SECURITY-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-SECURITY-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-SECURITY-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-SECURITY-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-SECURITY-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-SECURITY-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "devops",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-DEVOPS-01",
+        "ref": "plugins/nuvoros-devops/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DEVOPS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DEVOPS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DEVOPS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DEVOPS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DEVOPS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DEVOPS-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "ai",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-AI-01",
+        "ref": "plugins/nuvoros-ai/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-AI-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-AI-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-AI-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-AI-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-AI-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-AI-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  },
+  {
+    "schema_version": 1,
+    "feature_id": "DRAFT-ONB",
+    "baseline_revision": "rev-draft-1",
+    "commit_sha": null,
+    "specialty": "docs",
+    "status": "draft",
+    "source_refs": [
+      "examples/aws-onboarding/feature.md"
+    ],
+    "artifacts": [
+      {
+        "id": "DRAFT-DOCS-01",
+        "ref": "plugins/nuvoros-docs/references/field-guide.md#pilot-example",
+        "revision": "rev-draft-1"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "AC-ONB-01",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DOCS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-02",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DOCS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-03",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DOCS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-04",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DOCS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-05",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DOCS-01"
+        ]
+      },
+      {
+        "id": "AC-ONB-06",
+        "status": "covered",
+        "artifact_ids": [
+          "DRAFT-DOCS-01"
+        ]
+      }
+    ],
+    "blockers": [],
+    "verification": {
+      "status": "NOT_RUN",
+      "sources": []
+    },
+    "human_approval": "pending"
+  }
+]

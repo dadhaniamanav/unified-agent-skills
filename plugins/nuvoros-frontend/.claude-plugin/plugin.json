@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-frontend",
+  "version": "0.3.0",
+  "description": "React, design-system components, state, API integration and frontend quality",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

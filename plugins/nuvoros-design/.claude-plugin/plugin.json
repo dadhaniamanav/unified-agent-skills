@@ -1,0 +1,9 @@
+{
+  "name": "nuvoros-design",
+  "version": "0.3.0",
+  "description": "User experience, UATOP design system and independent design QA",
+  "author": {
+    "name": "Nuvoros Engineering"
+  },
+  "repository": "https://github.com/dadhaniamanav/unified-agent-skills"
+}

@@ -1,0 +1,111 @@
+{
+  "feature_id": "DRAFT-ONB",
+  "baseline_revision": "rev-draft-1",
+  "commit_sha": null,
+  "criteria": [
+    "AC-ONB-01",
+    "AC-ONB-02",
+    "AC-ONB-03",
+    "AC-ONB-04",
+    "AC-ONB-05",
+    "AC-ONB-06"
+  ],
+  "required_specialties": {
+    "product": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "ba": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "design": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "architecture": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "backend": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "frontend": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "database": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "qa": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "security": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "devops": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "ai": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ],
+    "docs": [
+      "AC-ONB-01",
+      "AC-ONB-02",
+      "AC-ONB-03",
+      "AC-ONB-04",
+      "AC-ONB-05",
+      "AC-ONB-06"
+    ]
+  }
+}
