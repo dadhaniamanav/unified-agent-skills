@@ -37,6 +37,16 @@
   --chart-3: #a06f16;
   --chart-4: #8b8fae;
   --chart-grid: var(--line);
+  --customer-1: #4a3a9e;
+  --customer-1-soft: #eae7f6;
+  --customer-2: #56641a;
+  --customer-2-soft: #ecefdc;
+  --customer-3: #7a4526;
+  --customer-3-soft: #f4e9e1;
+  --customer-4: #8c2a86;
+  --customer-4-soft: #f6e4f4;
+  --customer-5: #735c00;
+  --customer-5-soft: #f5eed3;
   --shadow-overlay: 0 10px 28px rgba(15, 23, 22, 0.14), 0 1px 2px rgba(15, 23, 22, 0.10);
   color-scheme: light;
 }

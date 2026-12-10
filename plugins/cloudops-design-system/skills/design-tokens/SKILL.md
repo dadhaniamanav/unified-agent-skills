@@ -47,12 +47,25 @@ The source of truth is `tokens.json` next to this file. `tokens.css` is **genera
 | `plum` (+ `-soft`) | **a human decision** is pending or was made: Awaiting approval, approver names, the approval panel | a warning, decoration |
 | `ok` (+ `-soft`) | healthy, succeeded, compliant, plan creates. **Blue**, so success never relies on red/green | — |
 | `warn` (+ `-soft`) | degraded, drift, updates in place, budget near threshold, missing tags | errors |
-| `danger` (+ `-soft`, `on-danger`) | failed, unhealthy, destroy, replace, denied, the Production marker, destructive confirm | ordinary emphasis |
+| `danger` (+ `-soft`, `on-danger`) | failed, unhealthy, destroy, replace, denied, the Production marker **inside a confirm**, destructive confirm | ordinary emphasis; the Production tag in headers and scope bars (a quiet `line-strong` outline with the lock, since 2026-12-05) |
 | `unknown` (+ `-soft`) | unknown, stale, unverified, reconciliation required. **Always with a dashed edge** | to soften "failed" |
 
 - Text in a status colour sits on `surface` or its own `-soft` ground, nowhere else.
 - Pills and callouts are borderless soft grounds; only `unknown` keeps an edge, dashed.
 - Every status also carries a word and a glyph; colour is never the only signal.
+
+## Customer identity
+
+`customer-1 … customer-5` (+ `-soft`): indigo, olive, umber, magenta, ochre (product owner,
+2026-12-05: "we might mistake and change settings for some other customer"). Each customer gets one,
+auto-assigned (least used first) and changeable by an admin, plus a two-letter mark.
+
+- Used only for **who this is**: the 4px band across the top of a customer workspace, and the mark
+  (letters in `customer-n` on `customer-n-soft`) in the breadcrumb switcher, header, lists and every
+  confirm dialog's "You are changing" line.
+- Never a status, a chart series or an action. The hues avoid verdigris, plum, ok blue, warn, danger
+  and unknown on purpose; don't add one that is close to a role colour.
+- Always next to the customer's name and mark: the colour is a second cue, never the only one.
 
 ## Charts
 
@@ -61,7 +74,7 @@ deliberately not plum), `chart-4` (slate, also Unallocated). They step **dark to
 apart**, so series that sit next to each other differ in lightness, not only hue (WCAG 1.4.1), and each
 is at least 3:1 on `surface` (1.4.11). At most four series: show the top three and fold the rest into
 "Other"; Unallocated is always `chart-4` with a hatch. Every chart has a table alternative. Gridlines
-`chart-grid`. Status colours are not series colours; a budget line is `danger` dashed. (Until
+`chart-grid`. Status colours are not series colours; a budget line is an `ink-faint` dashed reference labelled in text ink, and only a value over budget says so, in words (2026-12-05: red made every month look like a problem). (Until
 NDP-243, chart-1 was verdigris and chart-3 ok blue: two series with the same lightness.)
 
 ## Type
@@ -75,6 +88,14 @@ NDP-243, chart-1 was verdigris and chart-3 ok blue: two series with the same lig
   tracking); metric values `figure` (display, 32px) with `font-variant-numeric: tabular-nums`;
   machine text `code` / `code-small` in tables and chips.
 - `display` at most once per page (sign-in, overview greeting, empty states).
+
+## Calm by default (product owner, 2026-12-05)
+
+"Don't show it like things are alerting, that puts anyone in fear." Status colour marks the one item
+it belongs to, small (a glyph, a pill), never a full-width banner over a page that is mostly fine.
+Gather what needs a person into one plain-words list (the overview's "Worth a look"), and keep
+progress (setup 6/7) as a quiet count. A `warn` or `danger` banner is for a page whose main content
+is actually affected.
 
 ## Space, shape, size
 
