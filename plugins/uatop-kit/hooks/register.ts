@@ -1,4 +1,5 @@
 import type { Register } from 'claude-code'
+import { registerJiraLifecycle } from './jira-lifecycle'
 
 // uatop-kit guardrails.
 //
@@ -17,6 +18,10 @@ import type { Register } from 'claude-code'
 //      randomness and threads; the JDK equivalents break replay.
 //   7. No known credential formats in any file.
 //   8. Git hygiene: stage named files only, never skip hooks, never force-push.
+//   9. Jira ticket lifecycle (jira-lifecycle.ts): reminders to move a ticket to In Progress when
+//      work on it starts and to comment every move, and a block on jumping In Progress → Done when
+//      the workflow has a review status. Built only from Jira calls the session already made; it
+//      never calls Jira itself.
 //
 // Rules 7 and 8 are deliberately the same as java-spring-kit's and react-frontend-kit's (each
 // plugin must work installed alone, so the code is copied, not shared). Fix a bug in all three.
@@ -255,4 +260,5 @@ export const register: Register = on => {
   on('tool.call', { tool: 'Write' }, ($, e, next) => contentProblem(e.file_path, e.content) ?? next(e)).catch(failOpen)
   on('tool.call', { tool: 'Bash' }, ($, e, next) => commandProblem(e.command) ?? next(e)).catch(failOpen)
   on('tool.call', { tool: 'PowerShell' }, ($, e, next) => commandProblem(e.command) ?? next(e)).catch(failOpen)
+  registerJiraLifecycle(on)
 }

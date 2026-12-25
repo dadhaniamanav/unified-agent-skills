@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Claude Code plugins for building Nuvoros UATOP, the Unified Autonomous Technology Operations Platform: role plugins for a gated, independently reviewed SDLC (nuvoros-*) and domain plugins with the platform rules, guards and design system (uatop-*).",
-    "version": "0.3.0"
+    "version": "0.3.2"
   },
   "plugins": [
     {
       "name": "nuvoros-core",
       "source": "./plugins/nuvoros-core",
-      "description": "Nuvoros product engineering foundation: risk-based SDLC, feature handoff, fit-gap, quality gates, Jira coordination and evidence checks.",
-      "version": "0.3.0",
+      "description": "Nuvoros product engineering foundation: risk-based SDLC, feature handoff, fit-gap, quality gates, Jira ticket lifecycle and evidence checks.",
+      "version": "0.3.2",
       "category": "role"
     },
     {
@@ -102,8 +102,8 @@
     {
       "name": "uatop-kit",
       "source": "./plugins/uatop-kit",
-      "description": "Domain skills, agents and enforced guardrails for Nuvoros UATOP (Unified Autonomous Technology Operations Platform): architecture invariants and autonomy rules, Temporal workflows, Terraform/OpenTofu runners and modules, AWS cross-account access, discovery and cost, the Go customer agent, Kubernetes/EKS, Ansible, security, testing and definition of done, mapped to the nuvoros-core SDLC gates.",
-      "version": "0.2.0",
+      "description": "Domain skills, agents and enforced guardrails for Nuvoros UATOP (Unified Autonomous Technology Operations Platform): architecture invariants and autonomy rules, Temporal workflows, Terraform/OpenTofu runners and modules, AWS cross-account access, discovery and cost, the Go customer agent, Kubernetes/EKS, Ansible, security, testing and definition of done, mapped to the nuvoros-core SDLC gates, and the Jira ticket lifecycle (In Progress, In Review / QA after merge, Done after sign-off).",
+      "version": "0.2.2",
       "category": "domain"
     },
     {

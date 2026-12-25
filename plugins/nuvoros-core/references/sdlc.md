@@ -24,6 +24,9 @@
 
 G4 and G5 may iterate together. G6 requires both for full features. Testing starts at G2. Use risk profiles in `policy/gates.json`; a smaller workflow is an explicit human decision, not an AI shortcut. For non-UI work, record G4 evidence applicability with a reviewed no-UI rationale. Do not use documentation profile for executable code, config, infrastructure, or security policy changes. Emergency work uses expedited review, never fabricates approval.
 
+## Jira status
+The ticket's Jira status tracks the gates (`jira-ticket-lifecycle.md`): **In Progress** when work on it starts, whichever gate that is; **In Review / QA** once its PR/MR is merged (G6 exit, G7 begins); **Done** after QA / PO sign-off (G7, and G8 where UAT applies). Every move carries a Jira comment. Done is a human sign-off, never an AI conclusion.
+
 ## Handoff and rework
 1. Read issue, source revision and linked decisions. Separate approved facts, proposals and blockers.
 2. Identify existing implementation and current branch/commit. No speculative code changes.

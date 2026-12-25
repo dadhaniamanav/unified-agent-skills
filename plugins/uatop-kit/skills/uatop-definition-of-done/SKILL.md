@@ -1,6 +1,6 @@
 ---
 name: uatop-definition-of-done
-description: The checklist a UATOP change must pass before it is done - the nuvoros-core gate and the language definition of done plus UATOP checks (Temporal replay tests, Terraform fmt/validate/tflint/trivy/test, go vet/race/govulncheck, helm lint/kubeconform, ansible-lint), failure paths covered, security and IaC review, sandbox verification, docs (runbooks, onboarding template changelog, IAM permission changes) and a ticket comment with numbered manual test cases. Use before saying a UATOP task is complete, committing, pushing or closing a ticket.
+description: The checklist a UATOP change must pass before it is done - the nuvoros-core gate and the language definition of done plus UATOP checks (Temporal replay tests, Terraform fmt/validate/tflint/trivy/test, go vet/race/govulncheck, helm lint/kubeconform, ansible-lint), failure paths covered, security and IaC review, sandbox verification, docs (runbooks, onboarding template changelog, IAM permission changes) a ticket comment with numbered manual test cases, and the Jira status (In Review / QA only after the merge, Done only after sign-off). Use before saying a UATOP task is complete, committing, pushing or closing a ticket.
 ---
 
 # Definition of done (UATOP)
@@ -49,8 +49,14 @@ the human approval a gate needs.
 
 ## 5. Commit, push, ticket
 
+- [ ] The ticket went to In Progress when work started (and its parent story, if it was New), with
+      a comment (`jira-ticket-lifecycle`).
 - [ ] Stage specific files only, never state, plan files or `.terraform/` (guards block these).
 - [ ] Ticket comment: what changed, decisions and why, tests and results with numbers, scans,
       review results, commit and branch, anything not done, and **numbered manual test cases**
       (page or endpoint, who is signed in, which sandbox account and region, exact steps,
       expected result, including at least one failure path).
+- [ ] Status: **In Review / QA only once the PR/MR is merged** (that comment is the one above, naming
+      the merged PR and merge commit); **Done only after QA / PO sign-off**, with a comment saying who
+      signed off. Where the workflow has no review / QA status (NDP today), the ticket stays In
+      Progress after the merge and the person is told the status is missing.

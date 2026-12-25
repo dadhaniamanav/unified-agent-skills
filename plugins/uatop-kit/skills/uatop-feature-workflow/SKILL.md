@@ -10,6 +10,14 @@ someone having checked **scope, provenance, the plan, the approval and the failu
 Follow it for every ticket. A step that can't be done (no access, no tool) is reported as
 NOT_RUN, never skipped silently.
 
+## Jira status: part of every step
+
+Load `uatop-kit:jira-ticket-lifecycle` when a ticket starts and before any Jira transition. In short:
+starting work moves the ticket (and a parent story still in New) to **In Progress** first; the
+merged PR/MR moves it to **In Review / QA** with the completion comment; QA / PO sign-off moves it
+to **Done**. Every move has a Jira comment, and the target status must exist in the issue's
+workflow (NDP has no In Review / QA status today: the skill says what to do).
+
 ## Two layers
 
 - **Role plugins (`nuvoros-*`)** carry the SDLC: gates G0–G10, handoffs with source revisions,
@@ -46,7 +54,7 @@ autonomy rules. Read it before designing anything.
 
 | Step | Gate | Role commands (the person runs) | Domain skills / agents |
 |---|---|---|---|
-| 0. Route | — | `/nuvoros-core:sdlc NDP-123` picks the profile and the earliest open gate | — |
+| 0. Route | — | `/nuvoros-core:sdlc NDP-123` picks the profile and the earliest open gate; `/nuvoros-core:jira-task-start NDP-123` | `jira-ticket-lifecycle`: ticket (and parent story if New) → In Progress, with a comment |
 | 1. Understand | G0–G2 | `/nuvoros-product:product-discovery`, `/nuvoros-ba:ba-intake`, `frs-generation`, `acceptance-criteria`; `/nuvoros-qa:requirements-qa` | `uatop-architecture` for the scope, job states and approval vocabulary |
 | 2. Design | G3–G5 | `/nuvoros-ba:process-mapping`; `/nuvoros-design:screen-specification`, `design-system`, `design-qa`; `/nuvoros-architecture:solution-fit-gap`, `api-design`; `/nuvoros-database:postgres-schema-design`; `/nuvoros-security:threat-modelling` | `uatop-architect` agent; `uatop-design-system:ux-patterns` |
 | 3. Implement | G6 | `/nuvoros-backend:implement`, `/nuvoros-frontend:implement`, `/nuvoros-database:postgres-migrations` | specialist agents below |
@@ -55,7 +63,7 @@ autonomy rules. Read it before designing anything.
 | 6. Security | G5–G6 | `/nuvoros-security:security-review` | `uatop-security-auditor` (mandatory, see below) |
 | 7. Verify | G7–G8 | `/nuvoros-qa:qa-readiness`; `/nuvoros-ba:uat-planning` | sandbox account, never a customer account |
 | 8. Release | G9–G10 | `/nuvoros-devops:release-readiness`, `production-validation`; `/nuvoros-docs:release-notes` | `kubernetes-platform`, `terraform-runner` |
-| 9. Close | — | `/nuvoros-core:quality-gate NDP-123 <gate>`, `/nuvoros-core:jira-task-finish` | `uatop-definition-of-done` |
+| 9. Close | — | `/nuvoros-core:quality-gate NDP-123 <gate>`, `/nuvoros-core:jira-task-finish` (after the merge), `/nuvoros-core:jira-task-done` (after sign-off) | `uatop-definition-of-done`; `jira-ticket-lifecycle`: merged → In Review / QA, signed off → Done |
 
 Small changes don't need every gate: the profile `nuvoros-core:sdlc` recommends decides which
 apply, and only a recorded human decision can reduce it.
@@ -83,4 +91,6 @@ the runner, the agent protocol, approvals, autonomy policy, tenant scoping, modu
 - Turn an unknown outcome into success or failure in code. Unknown stays unknown until a person
   or a reconciliation job decides (see `uatop-architecture`).
 - Treat an agent's review, a passing offline check or a gate JSON you wrote as the human approval
-  a gate needs. Merge, Jira transitions, publication and production deployment need a person.
+  a gate needs. Merge, publication and production deployment need a person. Jira transitions
+  follow `jira-ticket-lifecycle`: done as the step the person's request calls for, and Done only
+  after their QA / PO sign-off.
