@@ -1,4 +1,4 @@
-# unified-agent-skills | 0.3.1
+# unified-agent-skills | 0.3.2
 
 Claude Code plugins for building **Nuvoros UATOP, the Unified Autonomous Technology Operations
 Platform**. UATOP observes, plans, changes and governs customers' technology estates (cloud first,
@@ -59,7 +59,9 @@ merge, publication or production deployment.
 New) to **In Progress**; its merged PR/MR moves it to **In Review / QA** with the completion comment
 and manual test cases; QA / PO sign-off moves it to **Done**. Every move has a Jira comment, the
 target must exist in the issue's workflow (Claude stops and asks otherwise), and Done is never an AI
-decision. NDP has no In Review / QA status today; adding one is a Jira admin change. See `docs/PILOT-AND-ROLLOUT.md` and
+decision. **Always in effect:** with `uatop-kit` installed, the short form of these rules is added to
+every system prompt (the main session and every subagent), so nobody has to type a command; the
+`jira-task-*` skills are also invocable by Claude itself. NDP has no In Review / QA status today; adding one is a Jira admin change. See `docs/PILOT-AND-ROLLOUT.md` and
 `docs/SPECIALTY-CATALOGUE.md`.
 
 ## uatop-kit
@@ -97,6 +99,8 @@ Guards (hooks that block the tool call and say why):
   status. Reminders (not blocks) when a commit or new branch carries a ticket key not seen moved to
   In Progress, when a transition has no comment yet, and of the merge or sign-off a move to review
   or Done needs. Built only from the session's own Jira calls; the hook never calls Jira.
+- Jira (always on, not a block): a `prompt.compose` hook appends the lifecycle rules to every system
+  prompt, main session and subagents alike.
 
 Every guard fails open: if a guard itself errors, the call is allowed and the status line says so.
 

@@ -1,7 +1,6 @@
 ---
 name: jira-task-done
 description: "Close a Nuvoros ticket as Done after QA / product-owner sign-off, with a comment recording who signed off. Use when QA or the PO has accepted a ticket that is In Review / QA (or merged and waiting)."
-disable-model-invocation: true
 ---
 
 # Jira Task Done

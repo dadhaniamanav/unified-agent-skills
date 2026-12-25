@@ -1,7 +1,6 @@
 ---
 name: jira-task-finish
 description: "Finish a Nuvoros ticket: traceable PR and validation evidence, and once its PR/MR is merged, move it to In Review / QA with the completion comment and manual test cases."
-disable-model-invocation: true
 ---
 
 # Jira Task Finish

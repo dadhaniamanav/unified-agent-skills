@@ -1,6 +1,7 @@
 // uatop-kit: Jira ticket lifecycle reminders and one guard.
 //
-// The lifecycle (skill `uatop-kit:jira-ticket-lifecycle`):
+// The lifecycle (skill `uatop-kit:jira-ticket-lifecycle`, and its short form added to every system
+// prompt, see LIFECYCLE_SECTION):
 //   start work          → ticket (and a parent story still in New) to In Progress, with a comment
 //   PR/MR merged        → ticket to In Review / QA, with a completion comment; never before the merge
 //   QA / PO sign-off    → Done, with a comment; never straight from In Progress
@@ -176,11 +177,43 @@ export function gitReminder(command: string): string | undefined {
   )
 }
 
+// ---------- always-on rules (system prompt) ----------
+// The person asked (2026-12-25) that the lifecycle apply without anyone typing a command: not
+// only when /jira-task-start is run or the jira-ticket-lifecycle skill happens to be loaded. So
+// the short form goes into every system prompt the engine composes, the main session's and each
+// subagent's, as a `session` section (it is ours, not the same for everyone, so it sits after the
+// shared cache boundary). Constant text: the section must read the same for a whole thread, or it
+// would break the prompt cache. The long form stays in the skill, which this text points to.
+export const LIFECYCLE_SECTION_ID = 'uatop-kit:jira-ticket-lifecycle'
+export const LIFECYCLE_SECTION = [
+  '# Jira ticket lifecycle (always in effect)',
+  'Whenever the work you are doing belongs to a Jira ticket (a key such as NDP-16 in the request, branch or commit), keep its status true to where the work is, without waiting to be asked:',
+  '- Work starts on it (you are asked to start, pick up or work on it): move it, and a parent story still in New / To Do, to In Progress, with a start comment (what, branch, plan).',
+  '- Its PR/MR is merged (check: `gh pr view <n> --json state,mergedAt,mergeCommit`): move it to In Review / QA with the completion comment (changes, decisions, test and scan results, merged PR and merge commit, numbered manual test cases). An open PR, green CI or an approval is not a merge.',
+  '- QA / product owner signed off (the person told you, or it is recorded in Jira): move it to Done with a comment naming who signed off. Never Done from In Progress, never on your own judgement.',
+  'How: read the issue and its transitions, pick the transition whose target status NAME matches (not the category), transition, then add a new comment (never pass commentId), and read the issue back. Never move a ticket backwards. If the target status is missing or ambiguous, stop and ask. NDP has no In Review / QA status: after the merge leave it In Progress, post the completion comment, and say it waits for sign-off. Never change a Jira workflow or project setting.',
+  'A subagent without Jira tools reports the moves that are due to whoever started it instead of making them. Full rules: the uatop-kit:jira-ticket-lifecycle skill.',
+].join('\n')
+
+export function withLifecycleSection(sections: readonly any[]): any[] {
+  if (sections.some(s => s?.id === LIFECYCLE_SECTION_ID)) return [...sections]
+  return [...sections, { id: LIFECYCLE_SECTION_ID, text: LIFECYCLE_SECTION, scope: 'session' }]
+}
+
 // ---------- wiring ----------
 const withContext = (r: any, notes: string[]) =>
   notes.length === 0 || r?.deny !== undefined ? r : { ...r, context: [...(r?.context ?? []), ...notes] }
 
 export function registerJiraLifecycle(on: any): void {
+  on('prompt.compose', async ($: any, e: any, next: any) => {
+    const r = await next(e)
+    return { ...r, sections: withLifecycleSection(r?.sections ?? []) }
+  }).catch(($: any, e: any, next: any) => {
+    // Fail open: a prompt without the section is better than no prompt.
+    $.ui.status('uatop-kit: the Jira lifecycle prompt section errored; left out')
+    return next(e)
+  })
+
   on('tool.call', async ($: any, e: any, next: any) => {
     const kind = typeof e.tool === 'string' ? jiraToolKind(e.tool) : undefined
     const isShell = (e.tool === 'Bash' || e.tool === 'PowerShell') && typeof e.command === 'string'

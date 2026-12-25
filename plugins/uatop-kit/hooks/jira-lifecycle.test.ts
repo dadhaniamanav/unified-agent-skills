@@ -10,6 +10,9 @@ import {
   resetJiraLifecycleState,
   ticketKeyOfGitCommand,
   transitionProblem,
+  LIFECYCLE_SECTION,
+  LIFECYCLE_SECTION_ID,
+  withLifecycleSection,
 } from './jira-lifecycle'
 
 // The NDP workflow as getTransitionsForJiraIssue returned it on 2026-12-25: New, "To Do" (in
@@ -116,4 +119,15 @@ test('wired: the Jira calls feed the state, a skip to Done is denied, moves with
   expect((commit.context ?? []).length).toBe(0)
   const other: any = await $.tool.call({ tool: 'Bash', command: 'git commit -m "NDP-31: x"' } as any)
   expect((other.context ?? []).join(' ').includes('NDP-31')).toBe(true)
+})
+
+test('always-on lifecycle section: appended once, as a session section, after what the engine composed', () => {
+  const core = [{ id: 'core', text: 'x', scope: 'shared' }]
+  const once = withLifecycleSection(core)
+  expect(once.length).toBe(2)
+  expect(once[0]).toEqual(core[0])
+  expect(once[1].id).toBe(LIFECYCLE_SECTION_ID)
+  expect(once[1].scope).toBe('session')
+  expect(withLifecycleSection(once).length).toBe(2)
+  for (const must of ['In Progress', 'In Review / QA', 'Done', 'commentId', 'NDP has no In Review']) expect([must, LIFECYCLE_SECTION.includes(must)]).toEqual([must, true])
 })

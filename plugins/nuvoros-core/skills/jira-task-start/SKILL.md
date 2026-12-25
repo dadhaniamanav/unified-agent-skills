@@ -1,7 +1,6 @@
 ---
 name: jira-task-start
 description: "Start a Nuvoros Jira ticket: check readiness and the local Git branch, and move the ticket (and a parent story still in New) to In Progress with a start comment. Use when asked to start or pick up a ticket."
-disable-model-invocation: true
 ---
 
 # Jira Task Start

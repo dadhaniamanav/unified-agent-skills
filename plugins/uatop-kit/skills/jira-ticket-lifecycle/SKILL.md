@@ -64,6 +64,10 @@ Until a Jira admin adds one:
 
 ## What the uatop-kit hook does
 
+It adds the short form of this skill to every system prompt (main session and subagents), so the
+lifecycle is in effect without anyone typing a command or loading this skill. A subagent that has no
+Jira tools reports the moves that are due to whoever started it.
+
 The hook only reads what this session's Jira calls returned; it never calls Jira and never blocks
 unrelated work.
 

@@ -1,7 +1,6 @@
 ---
 name: jira-task-update
 description: "Prepare a traceable Jira progress update from actual Nuvoros development changes, test runs and blockers."
-disable-model-invocation: true
 ---
 
 # Jira Task Update
