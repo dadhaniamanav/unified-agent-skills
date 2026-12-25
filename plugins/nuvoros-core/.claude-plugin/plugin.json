@@ -1,7 +1,7 @@
 {
   "name": "nuvoros-core",
-  "version": "0.3.0",
-  "description": "Nuvoros product engineering foundation: risk-based SDLC, feature handoff, fit-gap, quality gates, Jira coordination and evidence checks.",
+  "version": "0.3.1",
+  "description": "Nuvoros product engineering foundation: risk-based SDLC, feature handoff, fit-gap, quality gates, Jira ticket lifecycle and evidence checks.",
   "author": {
     "name": "Nuvoros Engineering"
   },

@@ -1,4 +1,4 @@
-# unified-agent-skills | 0.3.0
+# unified-agent-skills | 0.3.1
 
 Claude Code plugins for building **Nuvoros UATOP, the Unified Autonomous Technology Operations
 Platform**. UATOP observes, plans, changes and governs customers' technology estates (cloud first,
@@ -52,13 +52,20 @@ when installed they remain the language-level rules the domain skills refer to.
 
 Claude loads `uatop-kit:uatop-feature-workflow` on its own when work starts; it maps every step to
 a gate, the role commands to run and the domain skills and agents to use. AI never authorizes a
-merge, Jira transition, publication or production deployment. See `docs/PILOT-AND-ROLLOUT.md` and
+merge, publication or production deployment.
+
+**Jira lifecycle** (`uatop-kit:jira-ticket-lifecycle`, `nuvoros-core`'s `jira-task-start`,
+`jira-task-finish`, `jira-task-done`): starting work moves the ticket (and a parent story still in
+New) to **In Progress**; its merged PR/MR moves it to **In Review / QA** with the completion comment
+and manual test cases; QA / PO sign-off moves it to **Done**. Every move has a Jira comment, the
+target must exist in the issue's workflow (Claude stops and asks otherwise), and Done is never an AI
+decision. NDP has no In Review / QA status today; adding one is a Jira admin change. See `docs/PILOT-AND-ROLLOUT.md` and
 `docs/SPECIALTY-CATALOGUE.md`.
 
 ## uatop-kit
 
-Skills: `uatop-feature-workflow` (start here), `uatop-architecture` (invariants and autonomy
-rules), `temporal-workflows`, `terraform-runner`, `terraform-modules`, `aws-access`,
+Skills: `uatop-feature-workflow` (start here), `jira-ticket-lifecycle`, `uatop-architecture`
+(invariants and autonomy rules), `temporal-workflows`, `terraform-runner`, `terraform-modules`, `aws-access`,
 `aws-discovery-inventory`, `cost-and-finops`, `go-agent`, `kubernetes-platform`,
 `ansible-automation`, `uatop-security-review`, `uatop-testing`, `uatop-definition-of-done`.
 
@@ -86,6 +93,10 @@ Guards (hooks that block the tool call and say why):
 - Known credential formats (AWS, GitHub, Anthropic, OpenAI, Slack, Stripe, private keys) in any
   file.
 - `git add -A`/`.`, `git commit -a`, `--no-verify`, force-push.
+- Jira: moving a ticket from In Progress straight to Done when its workflow has an In Review / QA
+  status. Reminders (not blocks) when a commit or new branch carries a ticket key not seen moved to
+  In Progress, when a transition has no comment yet, and of the merge or sign-off a move to review
+  or Done needs. Built only from the session's own Jira calls; the hook never calls Jira.
 
 Every guard fails open: if a guard itself errors, the call is allowed and the status line says so.
 
